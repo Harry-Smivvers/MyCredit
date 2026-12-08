@@ -152,4 +152,4 @@ Alle sind geklärt (Stand 08.12.2026).
 - Jede Regel im Code lässt sich auf eine Spec und jede Spec auf eine Quelle oder Annahme zurückführen.
 - Die App läuft öffentlich im Browser, ohne Installation.
 
-**Umfang der Veröffentlichung:** Quellcode, Tests, Specs und die Arbeitsunterlagen (Epics, Stories, Pläne) liegen im öffentlichen Repository. Die Annahmen-Datei und die Arbeitsnotizen sind nicht enthalten. Alle Rechte sind vorbehalten.
+**Umfang der Veröffentlichung:** Quellcode, Tests, Specs und die Arbeitsunterlagen (Epics, Stories, Pläne) liegen im öffentlichen Repository. Die Annahmen-Datei und die Arbeitsnotizen sind nicht enthalten. Alle Rechte sind vorbehalten: Ohne Zustimmung des Rechteinhabers darf das Projekt nicht kopiert werden.

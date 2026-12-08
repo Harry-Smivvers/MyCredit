@@ -8,7 +8,7 @@ Online: <https://harry-smivvers.github.io/MyCredit/>
 - [Spec-Driven Development](entstehung.html): Wie die App gebaut wurde
 - [Product Brief](docs/initiative-mycredit-v1/brief-mycredit/brief-mycredit.md), [PRD](docs/initiative-mycredit-v1/prd-mycredit/prd-mycredit.md), [Specs](specs/)
 
-Eigenes Demonstrationsprojekt, rechtlich nicht geprüft. **Alle Rechte vorbehalten**, siehe [LICENSE](LICENSE); Lizenzen Dritter in [LIZENZEN.txt](LIZENZEN.txt). Die in Code und Specs genannten Kürzel „A-…“ verweisen auf eine Annahmen-Datei, die nicht veröffentlicht ist.
+Eigenes Demonstrationsprojekt, rechtlich nicht geprüft. **Alle Rechte vorbehalten: Kopieren nur mit Zustimmung des Rechteinhabers**, siehe [LICENSE](LICENSE); Lizenzen Dritter in [LIZENZEN.txt](LIZENZEN.txt). Die in Code und Specs genannten Kürzel „A-…“ verweisen auf eine Annahmen-Datei, die nicht veröffentlicht ist.
 
 ## Start
 

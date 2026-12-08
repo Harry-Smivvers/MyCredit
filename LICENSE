@@ -1,12 +1,23 @@
 Copyright (c) 2026. Alle Rechte vorbehalten. / All rights reserved.
 
-Der Inhalt dieses Repositorys darf angesehen, aber ohne vorherige schriftliche
-Zustimmung des Rechteinhabers nicht genutzt, kopiert, verändert oder
-weitergegeben werden. Die Rechte, die GitHub allen Nutzern öffentlicher
-Repositorys einräumt (Ansehen und Forken auf GitHub), bleiben unberührt.
+Dieses Projekt ist nicht Open Source.
 
-The contents of this repository may be viewed but not used, copied, modified or
-distributed without prior written permission of the copyright holder.
+Ohne vorherige schriftliche Zustimmung des Rechteinhabers ist es nicht
+gestattet, das Projekt oder Teile davon (Quellcode, Specs, Dokumente, Texte,
+Gestaltung) zu kopieren, zu nutzen, zu verändern, zu veröffentlichen oder
+weiterzugeben. Das gilt auch für die Verwendung in anderen Projekten.
+
+Erlaubt ist, die Inhalte auf GitHub anzusehen und die veröffentlichte Demo im
+Browser zu benutzen. Rechte, die GitHub allen Nutzern öffentlicher
+Repositorys zwingend einräumt (Ansehen und Forken innerhalb von GitHub),
+bleiben unberührt; ein Fork berechtigt zu keiner weiteren Nutzung.
+
+This project is not open source. Without prior written permission of the
+copyright holder you may not copy, use, modify, publish or distribute the
+project or any part of it. You may view it on GitHub and use the published
+demo in your browser. Rights granted by GitHub's Terms of Service for public
+repositories (viewing and forking within GitHub) remain unaffected; a fork
+grants no further rights.
 
 Bibliotheken und Schriften Dritter stehen unter ihren eigenen Lizenzen,
 siehe LIZENZEN.txt.
