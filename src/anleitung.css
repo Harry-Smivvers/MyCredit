@@ -26,9 +26,7 @@
   margin-block-end: 0;
 }
 
-.inhalt a {
-  display: inline-block;
-  vertical-align: top;
+.inhalt li {
   padding-block: 0.25rem;
 }
 

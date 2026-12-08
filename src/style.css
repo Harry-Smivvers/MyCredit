@@ -1107,6 +1107,25 @@ button:disabled {
   font-weight: 600;
 }
 
+/* Mehrere Verweise: Auf dem Handy eine eigene Zeile unter dem Logo, sonst rechts daneben. */
+.kopf-links {
+  display: flex;
+  flex: 1 0 100%;
+  gap: 1.5rem;
+}
+
+.kopf-links .kopf-link {
+  margin-inline-start: 0;
+}
+
+@media (min-width: 48rem) {
+  .kopf-links {
+    flex: 0 0 auto;
+    gap: 1rem;
+    margin-inline-start: auto;
+  }
+}
+
 .kopf-link:hover {
   color: #c9ced5;
 }
