@@ -1,0 +1,39 @@
+{
+  "name": "mycredit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MyCredit – Demo einer fiktiven Bank: Kreditantrag und regelbasierte Entscheidung als statische Web-App",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && tsx scripts/kopiere-dokumente.ts",
+    "preview": "vite preview",
+    "test": "npm run test:unit && npm run test:gherkin",
+    "test:unit": "vitest run",
+    "test:gherkin": "tsx scripts/gherkin-lauf.ts",
+    "test:release": "playwright test",
+    "portfolio": "tsx scripts/portfolio-lauf.ts",
+    "lesbarkeit": "tsx scripts/lesbarkeit-lauf.ts",
+    "typecheck": "tsc --noEmit",
+    "laender:erzeugen": "tsx scripts/erzeuge-laender.ts"
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "^5.3.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "happy-dom": "^21.0.4",
+    "i18n-iso-countries": "^7.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12"
+  }
+}

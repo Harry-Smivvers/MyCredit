@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Anleitung zu MyCredit – Demo einer fiktiven Bank." />
+    <title>MyCredit – Anleitung</title>
+    <link rel="stylesheet" href="./src/anleitung.css" />
+  </head>
+  <body>
+    <header class="kopf">
+      <div class="rahmen">
+        <svg class="bildmarke" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="20" stroke="none" />
+          <path d="M12 27V13.5l8 8.5 8-8.5V27" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="kopf-text">
+          <p class="marke">MyCredit</p>
+          <p class="untertitel">Demo einer fiktiven Bank</p>
+        </div>
+        <a class="kopf-link" href="./index.html">Zur App</a>
+      </div>
+    </header>
+
+    <main class="rahmen anleitung">
+      <h1>Anleitung</h1>
+      <p class="demo-hinweis demo-kasten">Demo ohne echte Kreditvergabe. Alle Beispiele und Zinsen sind erfunden, nichts ist rechtlich geprüft.</p>
+      <p class="einleitung">So arbeiten Sie mit MyCredit, und so entsteht eine Kreditentscheidung.</p>
+
+      <nav class="flaeche inhalt" aria-labelledby="inhalt-titel">
+        <h2 id="inhalt-titel">Inhalt</h2>
+        <ol>
+          <li><a href="#start">Erste Schritte</a></li>
+          <li><a href="#antragsteller">Sicht Antragsteller</a></li>
+          <li><a href="#sachbearbeiter">Sicht Sachbearbeiter</a></li>
+          <li><a href="#fachadmin">Sicht Fach-Admin</a></li>
+          <li><a href="#entscheidung">So läuft die Kreditentscheidung</a></li>
+          <li><a href="#ausprobieren">Zum Ausprobieren</a></li>
+        </ol>
+      </nav>
+
+      <section id="start">
+        <h2>Erste Schritte</h2>
+        <p>Oben in der App wählen Sie die Sicht: „Antragsteller“, „Sachbearbeiter“ oder „Fach-Admin“. Eine Anmeldung gibt es nicht. Die Wahl bleibt auch nach dem Neuladen erhalten.</p>
+        <p>Alle Daten bleiben in Ihrem Browser. Am Anfang ist die Demo leer: Stellen Sie zuerst einen Antrag.</p>
+        <p>Ein typischer Durchlauf:</p>
+        <ol>
+          <li>Antragsteller: Antrag ausfüllen und einreichen. Das Ergebnis erscheint sofort.</li>
+          <li>Sachbearbeiter: Grenzfälle prüfen und entscheiden oder beim Kunden nachfragen.</li>
+          <li>Antragsteller: Unter „Ihre Anträge“ die neue Mitteilung öffnen.</li>
+          <li>Fach-Admin: Auskunft oder Regelwerk ändern und die Wirkung beim nächsten Antrag sehen.</li>
+        </ol>
+      </section>
+
+      <section id="antragsteller">
+        <h2>Sicht Antragsteller</h2>
+        <p>Hier stellt der Kunde den Antrag und liest die Mitteilungen der Bank.</p>
+
+        <h3>Antrag stellen</h3>
+        <p>Über dem Formular steht ein repräsentatives Beispiel zu den Kreditkosten. Das Formular hat vier Abschnitte:</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Angaben im Antrag" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Abschnitt</th><th scope="col">Angaben</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ihr Kreditwunsch</th><td>Kreditbetrag (1.000 bis 50.000 €), Laufzeit (12 bis 84 Monate, mit Schnellwahl), Verwendungszweck</td></tr>
+              <tr><th scope="row">Zu Ihrer Person</th><td>Vorname, Nachname, Geburtsdatum, Wohnsitzland, Beschäftigungsart</td></tr>
+              <tr><th scope="row">Ihr Haushalt</th><td>Nettoeinkommen, Wohnkosten, sonstige feste Ausgaben, bestehende Kreditraten (je Monat), Personen im Haushalt (1 bis 20)</td></tr>
+              <tr><th scope="row">Einwilligungen</th><td>Datenverarbeitung (Pflicht), Abfrage bei der Auskunftei (freiwillig)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Alle Angaben sind Pflicht, nur die Einwilligung zur Auskunftei ist freiwillig. Ohne sie kann die Bank den Antrag aber nicht zusagen.</p>
+        <p>Mit „Antrag einreichen“ wird der Antrag gespeichert und sofort geprüft. Fehlt etwas, steht der Hinweis direkt am Feld.</p>
+
+        <h3>Mitteilung lesen</h3>
+        <p>Jede Mitteilung nennt Ihre Antragsnummer (Form MC-Jahr-6 Stellen) und eines dieser Ergebnisse:</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Ergebnisse der Mitteilung" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Ergebnis</th><th scope="col">Was Sie sehen und tun können</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="status-mit-ampel"><span class="ampel ampel--gruen" aria-hidden="true"></span>Vorläufige Zusage</span></th><td>„Ihr Angebot“ mit Sollzins, effektivem Jahreszins, Monatsrate, Gesamtbetrag und aufklappbarem Ratenplan. Vertrag, Legitimation und Auszahlung stehen als „Noch offen“.</td></tr>
+              <tr><th scope="row"><span class="status-mit-ampel"><span class="ampel ampel--rot" aria-hidden="true"></span>Abgelehnt</span></th><td>Alle Gründe in Alltagssprache. Nach einer automatischen Ablehnung können Sie einmal die „Überprüfung beantragen“, auf Wunsch mit Ihrem Standpunkt (höchstens 1.000 Zeichen).</td></tr>
+              <tr><th scope="row"><span class="status-mit-ampel"><span class="ampel ampel--gelb" aria-hidden="true"></span>In manueller Prüfung</span></th><td>Eine Person prüft den Antrag. Sie müssen nichts tun.</td></tr>
+              <tr><th scope="row"><span class="status-mit-ampel"><span class="ampel ampel--gelb" aria-hidden="true"></span>Rückfrage an den Kunden</span></th><td>Unter „Unsere Frage“ steht die Rückfrage. Schreiben Sie Ihre Antwort und wählen Sie „Antwort absenden“.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Ihre Anträge</h3>
+        <p>Unter dem Formular stehen alle Anträge aus diesem Browser, die neuesten zuerst. „Mitteilung öffnen“ zeigt den aktuellen Stand. „Weiteren Antrag stellen“ führt nach dem Einreichen zurück zu einem leeren Formular.</p>
+        <p class="demo-hinweis">Unter der Mitteilung erklärt „Demo: So kam die automatische Entscheidung zustande“ die Rechnung Schritt für Schritt. Eine echte Bank-Anwendung zeigt das so nicht.</p>
+      </section>
+
+      <section id="sachbearbeiter">
+        <h2>Sicht Sachbearbeiter</h2>
+        <p>Der „Arbeitsplatz“ hat zwei Tabellen:</p>
+        <ul>
+          <li>„Arbeitsliste“: Anträge in manueller Prüfung, der älteste zuerst. Der Hinweis „Überprüfung auf Kundenwunsch“ zeigt, dass der Kunde nach einer Ablehnung eine Person verlangt hat.</li>
+          <li>„Alle Anträge“: Jeder Antrag mit Status (Ampel) und der Version des Regelwerks, nach der entschieden wurde.</li>
+        </ul>
+
+        <h3>Antrag bearbeiten</h3>
+        <ol>
+          <li>Antragsnummer anklicken.</li>
+          <li>Angaben des Kunden, Kennzahlen der Prüfung, ausgelöste Regeln und Verlauf ansehen.</li>
+          <li>Unter „Entscheiden“ eine Begründung schreiben und „Zusage“ oder „Ablehnung“ wählen. Die Begründung ist Pflicht.</li>
+          <li>Fehlt eine Information, unter „Beim Kunden nachfragen“ eine Frage schreiben und „Rückfrage stellen“. Nach der Antwort steht der Antrag wieder in der Arbeitsliste.</li>
+        </ol>
+        <p>Entscheiden und nachfragen geht nur bei Anträgen in manueller Prüfung.</p>
+        <div class="hinweis">
+          <p><strong>Wann ist eine Zusage gesperrt?</strong> Zusagen darf eine Person nur, wenn ausschließlich die Regeln EN-02, EN-03 oder EN-04 gegriffen haben. Bei einem Ausschlussgrund (KO), HH-01, EN-05 oder EN-06 bleibt „Zusage“ gesperrt, und die App nennt den Grund.</p>
+        </div>
+        <p>Der Verlauf wird nur ergänzt. Frühere Einträge ändert oder löscht niemand.</p>
+      </section>
+
+      <section id="fachadmin">
+        <h2>Sicht Fach-Admin</h2>
+        <p class="demo-hinweis">Diese Sicht steuert die Demo. Sie ersetzt, was in einer Bank andere Systeme und Fachabteilungen liefern.</p>
+
+        <h3>Demo: Simulierte Auskunftei</h3>
+        <p>Wählen Sie ein Demo-Profil oder ändern Sie den Score (0 bis 1000) und wählen Sie „Speichern“. Die Werte gelten für alle folgenden Prüfungen, nicht rückwirkend.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Demo-Profile" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Demo-Profil</th><th scope="col" class="zahl">Score</th><th scope="col">Negativmerkmale</th></tr></thead>
+            <tbody data-profile>
+              <tr><th scope="row">Unauffällig (Standard)</th><td class="zahl">720</td><td>Keine</td></tr>
+              <tr><th scope="row">Sehr gut</th><td class="zahl">800</td><td>Keine</td></tr>
+              <tr><th scope="row">Mittel</th><td class="zahl">520</td><td>Keine</td></tr>
+              <tr><th scope="row">Niedrig</th><td class="zahl">400</td><td>Keine</td></tr>
+              <tr><th scope="row">Viele Kreditanfragen</th><td class="zahl">640</td><td>Mehrere Kreditanfragen in den letzten 12 Monaten (kein Ausschlussgrund)</td></tr>
+              <tr><th scope="row">Privatinsolvenz</th><td class="zahl">250</td><td>Privatinsolvenz</td></tr>
+              <tr><th scope="row">Eidesstattliche Versicherung</th><td class="zahl">260</td><td>Eidesstattliche Versicherung</td></tr>
+              <tr><th scope="row">Haftbefehl</th><td class="zahl">220</td><td>Haftbefehl zur Vermögensauskunft</td></tr>
+              <tr><th scope="row">Gekündigter Kredit</th><td class="zahl">300</td><td>Gekündigter Kredit</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Demo: Regelwerk</h3>
+        <p>Unter „Werte ändern“ passen Sie sieben Zahlen an: Die Score-Schwellen, die Grenzen der Belastungsquote, den Prüfzins und die beiden Werte der Lebenshaltungspauschale. „Als neue Version speichern“ legt eine neue Version an (2, 3, …).</p>
+        <ul>
+          <li>Neue Prüfungen laufen nach der neuesten Version. Frühere Entscheidungen behalten ihre Version.</li>
+          <li>Die untere Schwelle muss kleiner sein als die obere. „Manuelle Prüfung ab Score“ ist mindestens 450.</li>
+          <li>Ausschlussgründe, Zinsstaffel und die Texte der Gründe lassen sich hier nicht ändern.</li>
+        </ul>
+
+        <h3>Demo zurücksetzen</h3>
+        <p>Löscht nach einer Rückfrage alle gespeicherten Daten: Anträge, Verlauf, Auskunft und eigene Regelwerk-Versionen. Die gewählte Sicht bleibt.</p>
+      </section>
+
+      <section id="entscheidung">
+        <h2>So läuft die Kreditentscheidung</h2>
+        <p>Die Entscheidung folgt festen Regeln. Sie läuft direkt beim Einreichen ab und wird mit allen Eingangswerten und der Version des Regelwerks protokolliert. Die Werte unten sind die der Version 1.</p>
+        <ol>
+          <li>Ausschlussgründe prüfen. Trifft einer zu, wird abgelehnt und nicht weiter gerechnet.</li>
+          <li>Haushaltsrechnung: Wie viel Geld bleibt im Monat frei?</li>
+          <li>Belastungsquote: Wie groß ist die Rate im Verhältnis zum freien Betrag?</li>
+          <li>Entscheidungstabelle aus Belastungsquote und Score.</li>
+        </ol>
+
+        <h3>1. Ausschlussgründe</h3>
+        <p>Alle vier werden geprüft. Bei einer Ablehnung nennt die Mitteilung jeden zutreffenden Grund.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Ausschlussgründe" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Regel</th><th scope="col">Abgelehnt, wenn …</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">KO-01</th><td>der Antragsteller am Antragstag jünger als <span data-wert="mindestalter">18</span> Jahre ist</td></tr>
+              <tr><th scope="row">KO-02</th><td>der Wohnsitz nicht in Deutschland ist</td></tr>
+              <tr><th scope="row">KO-03</th><td>die Auskunft ein hartes Negativmerkmal meldet: <span data-wert="harteMerkmale">Privatinsolvenz, Eidesstattliche Versicherung, Haftbefehl zur Vermögensauskunft, Gekündigter Kredit</span></td></tr>
+              <tr><th scope="row">KO-04</th><td>die Einwilligung zur Auskunftei fehlt (dann wird auch nicht abgefragt)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Haushaltsrechnung</h3>
+        <div class="flaeche">
+          <p><strong>Frei verfügbarer Betrag</strong> = Nettoeinkommen − Wohnkosten − sonstige feste Ausgaben − bestehende Kreditraten − Lebenshaltungspauschale</p>
+          <p>Lebenshaltungspauschale: <span data-wert="pauschaleGrundbetrag">900</span> € für die erste Person, dazu <span data-wert="pauschaleJeWeiterePerson">300</span> € für jede weitere Person im Haushalt.</p>
+        </div>
+        <p><strong>HH-01:</strong> Bleibt nichts frei (0 € oder weniger), wird abgelehnt.</p>
+
+        <h3>3. Belastungsquote</h3>
+        <div class="flaeche">
+          <p><strong>Belastungsquote</strong> = Monatsrate ÷ frei verfügbarer Betrag × 100 %</p>
+          <p>Die Monatsrate wird dafür als Annuität mit dem Prüfzins von <span data-wert="pruefzinsProzent">9,9</span> % pro Jahr berechnet, für alle Anträge gleich.</p>
+        </div>
+
+        <h3>4. Entscheidungstabelle</h3>
+        <p>Der Score der Auskunftei liegt zwischen 0 und 1000. Je höher, desto besser.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Entscheidungstabelle" tabindex="0">
+          <table class="tabelle">
+            <thead>
+              <tr><th scope="col">Belastungsquote</th><th scope="col">Score ab <span data-wert="scoreZusageAb">600</span></th><th scope="col">Score <span data-wert="scorePruefungAb">450</span> bis <span data-wert="scoreZusageAbMinus1">599</span></th><th scope="col">Score unter <span data-wert="scorePruefungAb">450</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Bis <span data-wert="quoteZusageBisProzent">60</span> %</th><td><strong>Zusage</strong> (EN-01)</td><td><strong>Manuelle Prüfung</strong> (EN-02)</td><td><strong>Ablehnung</strong> (EN-06)</td></tr>
+              <tr><th scope="row">Über <span data-wert="quoteZusageBisProzent">60</span> bis <span data-wert="quotePruefungBisProzent">80</span> %</th><td><strong>Manuelle Prüfung</strong> (EN-03)</td><td><strong>Ablehnung</strong> (EN-04)</td><td><strong>Ablehnung</strong> (EN-06)</td></tr>
+              <tr><th scope="row">Über <span data-wert="quotePruefungBisProzent">80</span> %</th><td><strong>Ablehnung</strong> (EN-05)</td><td><strong>Ablehnung</strong> (EN-05)</td><td><strong>Ablehnung</strong> (EN-05, EN-06)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Die Grenzwerte selbst zählen zur günstigeren Seite: Eine Quote von genau <span data-wert="quoteZusageBisProzent">60</span> % reicht noch für die Zusage, ein Score von genau <span data-wert="scoreZusageAb">600</span> ebenso.</p>
+
+        <h3>Konditionen der vorläufigen Zusage</h3>
+        <p>Erst nach der Zusage bestimmt der Score den Sollzins. Aus ihm folgen Monatsrate, Gesamtbetrag, effektiver Jahreszins (ohne Gebühren) und Ratenplan. Gebühren fallen nicht an.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Zinsstaffel" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Score</th><th scope="col" class="zahl">Sollzins pro Jahr</th></tr></thead>
+            <tbody data-zinsstaffel>
+              <tr><th scope="row">Ab 750</th><td class="zahl">5,9 %</td></tr>
+              <tr><th scope="row">Ab 600</th><td class="zahl">7,9 %</td></tr>
+              <tr><th scope="row">Ab 450</th><td class="zahl">9,9 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Mensch in der Entscheidung</h3>
+        <ul>
+          <li>Grenzfälle (EN-02, EN-03) gehen von selbst in die manuelle Prüfung.</li>
+          <li>Nach jeder automatischen Ablehnung kann der Kunde einmal die Prüfung durch eine Person verlangen.</li>
+          <li>Die Person darf nur bei EN-02, EN-03 und EN-04 zusagen und muss immer begründen.</li>
+        </ul>
+
+        <h3>Rechenbeispiel</h3>
+        <p>10.000 € über 36 Monate, Nettoeinkommen 3.200 €, Wohnkosten 950 €, sonstige Ausgaben 250 €, keine Kreditraten, 2 Personen, Score 720:</p>
+        <ol>
+          <li>Kein Ausschlussgrund.</li>
+          <li>Frei verfügbar: 3.200 − 950 − 250 − 0 − 1.200 = 800 €.</li>
+          <li>Rate zum Prüfzins: 322,20 €. Belastungsquote: Rund 40 %.</li>
+          <li>Quote bis 60 % und Score ab 600: Vorläufige Zusage (EN-01).</li>
+          <li>Sollzins für Score 720: 7,9 %.</li>
+        </ol>
+      </section>
+
+      <section id="ausprobieren">
+        <h2>Zum Ausprobieren</h2>
+        <p>Nehmen Sie die Angaben aus dem Rechenbeispiel, mit einem erwachsenen Antragsteller, Wohnsitz in Deutschland und beiden Einwilligungen. Ändern Sie dann jeweils nur eine Sache:</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Testfälle" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Änderung</th><th scope="col">Erwartetes Ergebnis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nichts (Profil „Unauffällig“)</th><td>Vorläufige Zusage</td></tr>
+              <tr><th scope="row">Profil „Mittel“</th><td>Manuelle Prüfung (EN-02)</td></tr>
+              <tr><th scope="row">Nettoeinkommen 2.900 €</th><td>Manuelle Prüfung (EN-03), Quote rund 64 %</td></tr>
+              <tr><th scope="row">Profil „Niedrig“</th><td>Ablehnung (EN-06)</td></tr>
+              <tr><th scope="row">Profil „Privatinsolvenz“</th><td>Ablehnung (KO-03)</td></tr>
+              <tr><th scope="row">Nettoeinkommen 2.400 €</th><td>Ablehnung (HH-01)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-hinweis">Das Demo-Profil wählen Sie in der Sicht „Fach-Admin“. Vergessen Sie „Speichern“ nicht.</p>
+      </section>
+
+      <p>Wie die App gebaut wurde: <a href="./entstehung.html">Spec-Driven Development mit MyCredit</a></p>
+    </main>
+  </body>
+</html>

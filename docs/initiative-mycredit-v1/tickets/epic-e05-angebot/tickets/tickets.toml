@@ -1,0 +1,16 @@
+# Stories von E05: Angebot. Tabellenreihenfolge = Bau-Reihenfolge.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Vorläufige Zusage zeigt ein vollständiges Angebot, die Startseite ein repräsentatives Beispiel"
+description = "Aus den vorhandenen Konditionen wird ein Angebot mit Widerrufshinweis und Status nach der Zusage; die Startseite zeigt ein repräsentatives Beispiel."
+verify = "Im lokalen Build zeigt eine vorläufige Zusage über 10.000 €, 36 Monate und Score 700 das Angebot mit 8,19 % effektivem Jahreszins, Widerrufshinweis und drei Status ohne Bedienelemente; die Startseite zeigt das Beispiel; eine Ablehnung zeigt kein Angebot."
+covers = ["E05-REQ-01", "E05-REQ-02", "E05-REQ-03", "E05-REQ-04", "E05-REQ-05", "E05-REQ-06", "E05-REQ-07", "E05-REQ-08"]
+okrs = ["OKR-5"]
+invariants = ["INV-11", "INV-12"]
+context = ["MyCredit/specs/features/04-entscheidung.feature", "MyCredit/specs/features/06-mitteilung.feature"]
+after = ["2.2", "3.2", "4.1"]
+hitl = false
+risk = "high"
+refine = true

@@ -1,0 +1,44 @@
+# Stories von E01: Antrag erfassen. Tabellenreihenfolge = Bau-Reihenfolge; 2 und 3 parallel nach 1.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Gemeinsames Fundament für E01 und E02 steht"
+description = "Antrag-Schema, Speicher-Schnittstelle mit Schema-Version, App-Gerüst, Gherkin-Lauf und Deployment auf GitHub Pages stehen, sodass E01 und E02 parallel bauen können. Der Autor legt Stack und Antrag-Schema mit fest."
+verify = "Die leere App ist auf GitHub Pages erreichbar, der Gherkin-Lauf zeigt das INV-8-Szenario grün, und ein Beispielantrag besteht die Schema-Prüfung."
+covers = ["E01-REQ-13", "E01-REQ-14"]
+invariants = ["INV-8"]
+context = ["MyCredit/specs/features/01-antrag-erfassen.feature", "MyCredit/docs/initiative-mycredit-v1/invarianten-szenarien.md"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Kunde reicht seinen Antrag ein und erhält eine Antragsnummer"
+description = "Der Kunde füllt das Antragsformular aus und reicht es ein; ein gültiger Antrag erhält Status ERFASST und eine Antragsnummer, ein ungültiger wird mit Hinweis am Feld abgewiesen."
+verify = "Auf GitHub Pages wird ein vollständiger Antrag mit Antragsnummer angenommen und ein Antrag ohne Nettoeinkommen mit „Bitte ausfüllen“ abgewiesen; alle Szenarien aus 01-antrag-erfassen.feature sind grün."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11", "E01-REQ-12", "E01-REQ-18"]
+okrs = ["OKR-1"]
+invariants = ["INV-8"]
+context = ["MyCredit/specs/features/01-antrag-erfassen.feature"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Demo lässt sich zwischen Rollen umschalten und zurücksetzen"
+description = "Der Nutzer wechselt per Umschalter zwischen Antragsteller und Sachbearbeiter und setzt die Demo auf den leeren Anfangsstand zurück; vor E04 zeigt die Sicht Sachbearbeiter alle Anträge nur zum Lesen."
+verify = "Im Build wechselt der Umschalter die Sicht, die Sicht Sachbearbeiter zeigt alle Anträge als Tabelle, und nach bestätigtem „Demo zurücksetzen“ ist die Demo leer."
+covers = ["E01-REQ-15", "E01-REQ-16"]
+context = ["MyCredit/specs/features/01-antrag-erfassen.feature"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

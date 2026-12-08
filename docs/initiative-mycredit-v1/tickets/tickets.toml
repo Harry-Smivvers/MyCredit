@@ -1,0 +1,44 @@
+# Epics von MyCredit V1, verbatim aus der Epic Map des PRD. Tabellenreihenfolge = Bau-Reihenfolge; E01 und E02 parallel.
+
+[[epic]]
+id = 1
+slug = "epic-e01-antrag-erfassen"
+title = "E01: Antrag erfassen"
+description = "Der Kunde erfasst Kreditwunsch, Verhältnisse und Einwilligungen und erhält eine Antragsnummer; ein unvollständiger Antrag wird mit Hinweis am Feld abgewiesen."
+covers = ["CAP-1", "E01"]
+okrs = ["OKR-1"]
+
+[[epic]]
+id = 2
+slug = "epic-e02-regelbasierte-pruefung"
+title = "E02: Regelbasierte Prüfung"
+description = "Jeder Antrag im Referenzportfolio erhält über KO-Kriterien, simulierte Auskunftei, Haushaltsrechnung und Entscheidungstabelle die fachlich erwartete Entscheidung mit vollständigem Protokoll."
+covers = ["CAP-2", "CAP-3", "E02"]
+okrs = ["OKR-1", "OKR-3", "OKR-4"]
+after = [{ epic = 1, needs = "das gemeinsame Fundament (Antrag-Schema, Speicher-Schnittstelle, App-Gerüst) und das Absenden eines Antrags" }]
+
+[[epic]]
+id = 3
+slug = "epic-e03-mitteilung-und-kundenrechte"
+title = "E03: Mitteilung und Kundenrechte"
+description = "Nach jeder automatischen Entscheidung sieht der Kunde Ergebnis, Gründe ohne Regel-IDs und seine Rechte und kann eine Überprüfung beantragen."
+covers = ["CAP-4", "E03"]
+okrs = ["OKR-1", "OKR-2"]
+after = [{ epic = 2, needs = "die gespeicherte Entscheidung mit ausgelösten Regeln und Grundtexten" }, { epic = 1, needs = "die App-Hülle mit der Sicht Antragsteller" }]
+
+[[epic]]
+id = 4
+slug = "epic-e04-sachbearbeiter-arbeitsplatz"
+title = "E04: Sachbearbeiter-Arbeitsplatz"
+description = "Ein Grenzfall und eine Überprüfung auf Kundenwunsch lassen sich mit Begründung entscheiden, und der Verlauf zeigt beide Entscheidungen."
+covers = ["CAP-3", "CAP-5", "E04"]
+after = [{ epic = 2, needs = "Entscheidung mit Status MANUELLE_PRUEFUNG und Verlauf" }, { epic = 3, needs = "den Überprüfungsantrag des Kunden" }]
+
+[[epic]]
+id = 5
+slug = "epic-e05-angebot"
+title = "E05: Angebot"
+description = "Eine vorläufige Zusage zeigt ein vollständiges Angebot, dessen Werte zur Referenzrechnung passen."
+covers = ["CAP-6", "E05"]
+okrs = ["OKR-5"]
+after = [{ epic = 2, needs = "Zusage und Score" }, { epic = 3, needs = "die Mitteilung mit Konditionen und Ratenplan" }, { epic = 4, needs = "die vorläufige Zusage durch einen Sachbearbeiter" }]

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "ko": {
+    "mindestalter": 18,
+    "wohnsitzland": "DE",
+    "harteMerkmale": [
+      "Privatinsolvenz",
+      "Eidesstattliche Versicherung",
+      "Haftbefehl zur Vermögensauskunft",
+      "Gekündigter Kredit"
+    ]
+  },
+  "haushalt": { "pauschaleGrundbetrag": 900, "pauschaleJeWeiterePerson": 300 },
+  "pruefzinsProzent": 9.9,
+  "entscheidung": {
+    "quoteZusageBisProzent": 60,
+    "quotePruefungBisProzent": 80,
+    "scoreZusageAb": 600,
+    "scorePruefungAb": 450
+  },
+  "sollzins": [
+    { "scoreAb": 750, "zinsProzent": 5.9 },
+    { "scoreAb": 600, "zinsProzent": 7.9 },
+    { "scoreAb": 450, "zinsProzent": 9.9 }
+  ],
+  "regeln": {
+    "KO-01": { "grundtext": "Ein Kredit ist erst ab 18 Jahren möglich." },
+    "KO-02": { "grundtext": "Wir vergeben Kredite nur bei Wohnsitz in Deutschland." },
+    "KO-03": { "grundtext": "Die Auskunft der Auskunftei lässt eine Kreditvergabe nicht zu." },
+    "KO-04": { "grundtext": "Ohne Ihre Einwilligung zur Abfrage bei der Auskunftei können wir den Antrag nicht prüfen." },
+    "HH-01": { "grundtext": "Nach Abzug Ihrer Ausgaben bleibt kein Betrag für eine Kreditrate frei." },
+    "EN-01": { "grundtext": "Ihr Einkommen und die Auskunft sprechen für den Kredit." },
+    "EN-02": { "grundtext": "Ihr Score bei der Auskunftei liegt im Grenzbereich." },
+    "EN-03": { "grundtext": "Die Rate liegt im Vergleich zu Ihrem freien Geld im Grenzbereich." },
+    "EN-04": { "grundtext": "Die Rate wäre im Verhältnis zu Ihrem frei verfügbaren Einkommen zu hoch, und die Auskunft lässt kein höheres Risiko zu." },
+    "EN-05": { "grundtext": "Die Rate übersteigt den Betrag, der Ihnen monatlich frei zur Verfügung steht." },
+    "EN-06": { "grundtext": "Die Auskunft der Auskunftei lässt eine Kreditvergabe derzeit nicht zu." }
+  },
+  "mitteilung": {
+    "schuldnerberatungBei": ["KO-03", "HH-01", "EN-04", "EN-05"],
+    "auskunftGenanntBei": ["KO-03", "EN-02", "EN-04", "EN-06"]
+  }
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Brief: MyCredit</title>
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6474; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+    --accent:#0f766e; --accent-soft:#e6f4f2; --warn:#b45309; --warn-soft:#fdf3e7;
+    --neg:#b91c1c; --neg-soft:#fdecec; --meta:#4338ca; --meta-soft:#eef0fd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--accent)}
+  header.hero{background:var(--ink);color:#fff;padding:48px 24px 40px}
+  .wrap{max-width:980px;margin:0 auto}
+  .hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px}
+  .hero h1{font-size:40px;line-height:1.15;margin:14px 0 8px}
+  .hero .lead{font-size:19px;max-width:720px;color:#d7dcea;margin:0}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .hero .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 14px;font-size:14px}
+  .hero .fact b{display:block;font-size:18px}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 24px}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:6px}
+  nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent)}
+  nav a.meta{color:var(--meta)}
+  main{padding:8px 24px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin:24px 0;scroll-margin-top:64px}
+  h2{margin:0 0 14px;font-size:24px}
+  h3{margin:20px 0 8px;font-size:17px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  .law{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .card h3{margin-top:0}
+  .card.sec{background:var(--bg)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .id{font:600 12px ui-monospace,Consolas,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .id.of{background:var(--warn-soft);color:var(--warn)}
+  .id.rz{background:var(--meta-soft);color:var(--meta)}
+  .crit{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+  .crit:last-child{border-bottom:0}
+  .crit b{display:block}
+  .scope{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .in li::marker{content:"✓  ";color:var(--accent)}
+  .out li::marker{content:"✕  ";color:var(--neg)}
+  .out{background:var(--neg-soft);border-radius:12px;padding:14px 18px}
+  .in{background:var(--accent-soft);border-radius:12px;padding:14px 18px}
+  .stub{color:var(--muted);font-style:italic}
+  .edge{font-size:19px;font-weight:600;margin:18px 0 8px}
+  .vision ol{counter-reset:v;list-style:none;padding:0}
+  .vision li{counter-increment:v;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+  .vision li::before{content:counter(v);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-weight:600;line-height:26px;font-size:14px}
+  .divider{display:flex;align-items:center;gap:14px;margin:48px 0 0;color:var(--meta);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .divider::before,.divider::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--meta) 0 8px,transparent 8px 14px)}
+  section.metasec{border:2px solid var(--meta);background:linear-gradient(180deg,var(--meta-soft),#fff 140px)}
+  .notice{background:#fff;border:1px solid var(--meta);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+  .chain span{background:#fff;border:1px solid var(--meta);color:var(--meta);border-radius:99px;padding:3px 10px;font-size:14px}
+  .chain i{color:var(--meta);font-style:normal}
+  figure{margin:16px 0}
+  figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:0 24px 40px}
+  @media (max-width:720px){
+    .hero h1{font-size:30px} section{padding:20px} .scope{grid-template-columns:1fr}
+    .crit{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Product Brief · fiktive Bank · Stand 07.12.2026</span>
+    <h1>MyCredit</h1>
+    <p class="lead">Der neue Online-Ratenkredit einer fiktiven Bank: Ergebnis direkt nach dem Absenden, Grenzfälle beim Menschen, Gründe, die jeder versteht.</p>
+    <div class="facts">
+      <div class="fact"><b>1.000–50.000 €</b>Kreditbetrag</div>
+      <div class="fact"><b>12–84 Monate</b>Laufzeit</div>
+      <div class="fact"><b>Regelbasiert</b>ohne KI in V1</div>
+      <div class="fact"><b>2 Sichten</b>Kunde · Sachbearbeiter</div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#zusammenfassung">Zusammenfassung</a>
+    <a href="#problem">Problem</a>
+    <a href="#loesung">Lösung</a>
+    <a href="#abgrenzung">Abgrenzung</a>
+    <a href="#zielgruppen">Zielgruppen</a>
+    <a href="#erfolgskriterien">Erfolgskriterien</a>
+    <a href="#umfang">Umfang</a>
+    <a href="#vision">Vision</a>
+    <a href="#offene-fragen">Offene Fragen</a>
+    <a href="#referenzprojekt" class="meta">Rahmen als Referenzprojekt</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="zusammenfassung">
+  <h2>Zusammenfassung</h2>
+  <p>MyCredit ist der neue Online-Ratenkredit einer fiktiven Bank. Kunden beantragen 1.000 bis 50.000 € über 12 bis 84 Monate und erhalten direkt nach dem Absenden ein Ergebnis mit verständlicher Begründung. Grenzfälle und Überprüfungen auf Kundenwunsch landen bei einem Sachbearbeiter, der sieht, wie das System entschieden hat, und selbst mit Begründung entscheidet.</p>
+  <p>Auslöser ist das neue Verbraucherkreditrecht: Seit dem 20.11.2026 muss die Bank jede Kreditprüfung dokumentieren, darf nur bei wahrscheinlicher Rückzahlung vergeben und muss auf Verlangen eine Person eingreifen lassen. Die Bank baut ihren Prozess deshalb neu. Klare Fälle entscheidet das System automatisch, Grenzfälle der Mensch, und in beiden Fällen versteht der Kunde, warum.</p>
+  <p>Was MyCredit auszeichnet, ist Erklärbarkeit ab dem ersten Tag. Feste, versionierte Regeln statt Blackbox oder KI, jede Entscheidung mit Regelwerk-Version, Eingangswerten und Gründen gespeichert, die Rechte des Kunden fest im Ablauf. V1 reicht vom Antrag bis zum Angebot mit Sollzins, effektivem Jahreszins, Ratenplan und Hinweis auf das Widerrufsrecht. Vertrag, Legitimation und Auszahlung sind nur angedeutet; KI und Kontoblick sind bewertete Ausbaustufen für später.</p>
+  <p>Zugleich dient MyCredit als öffentliches Referenzprojekt für spec-getriebenes Arbeiten mit einem KI-Agenten (siehe <a href="#referenzprojekt">Rahmen als Referenzprojekt</a>).</p>
+</section>
+
+<section id="problem">
+  <h2>Problem</h2>
+  <div class="law">
+    <p><b>Auslöser: das neue Verbraucherkreditrecht.</b> Seit dem 20.11.2026 darf eine Bank einen Ratenkredit nur vergeben, wenn die Rückzahlung <em>wahrscheinlich</em> ist. Verfahren und Angaben jeder Prüfung muss sie dokumentieren und aufbewahren (§§ 505a, 505b BGB n. F.). Prüft sie automatisiert, kann der Kunde verlangen, dass eine Person eingreift: mit verständlicher Erläuterung, eigenem Standpunkt und Überprüfung der Entscheidung (§ 30 Abs. 6 BDSG n. F.). Verstöße senken den Sollzins und erlauben dem Kunden die fristlose Kündigung (§ 505d BGB).</p>
+    <p style="margin:0;font-size:14px">Quelle: <a href="../research-konsumentenkredite-deutschland/research-konsumentenkredite-deutschland.md">Recherche Konsumentenkredite Deutschland, Abschnitte 2 und 4</a></p>
+  </div>
+  <p><b>Die Bank nimmt das zum Anlass, ihren Kreditprozess neu zu bauen.</b> Der bisherige Prozess kann diese Nachweise nicht liefern.</p>
+  <div class="cols">
+    <div class="card"><h3>Effizienz</h3><p>Klare Fälle entscheidet das System automatisch. Nur Grenzfälle landen beim Sachbearbeiter.</p></div>
+    <div class="card"><h3>Vertrauen</h3><p>Kunden verstehen, warum entschieden wurde. Die Stiftung Warentest bemängelt, dass die Kriterien der Banken oft nicht nachvollziehbar sind.</p></div>
+  </div>
+</section>
+
+<section id="loesung">
+  <h2>Lösung</h2>
+  <p>MyCredit ist eine Web-App für den Online-Ratenkredit der fiktiven Bank, mit drei Sichten:</p>
+  <div class="cols">
+    <div class="card"><h3>Kunde</h3><p>Erfasst den Kreditwunsch und seine finanziellen Verhältnisse, erhält direkt nach dem Absenden ein Ergebnis mit verständlicher Begründung und, bei Zusage, ein Angebot mit Zins, Rate, Ratenplan und Hinweis auf das Widerrufsrecht.</p></div>
+    <div class="card"><h3>Sachbearbeiter</h3><p>Sieht in einer Arbeitsliste die Grenzfälle und die Anträge, deren Überprüfung ein Kunde verlangt hat. Sieht alle Kennzahlen und Regeln, die das System angewendet hat, und entscheidet mit Pflichtbegründung oder stellt eine Rückfrage.</p></div>
+    <div class="card"><h3>Fach-Admin</h3><p>Nur für die Vorführung: Stellt die erfundene Auskunftei und das Regelwerk ein und setzt die Demo zurück. Diese Sicht gehört nicht zum Kreditprozess der Bank.</p></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 940 300" width="100%" role="img" aria-label="Ablauf von MyCredit: Antrag, regelbasierte Prüfung, dann vorläufige Zusage, Ablehnung oder Sachbearbeiter; Zusage führt zum Angebot; Vertrag, Legitimation und Auszahlung nur als Status">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6474"/></marker>
+      </defs>
+      <g font-size="13" fill="#14213d">
+        <!-- Antrag -->
+        <rect x="10" y="125" width="120" height="50" rx="10" fill="#fff" stroke="#14213d"/>
+        <text x="70" y="155" text-anchor="middle">Antrag erfassen</text>
+        <!-- Prüfung -->
+        <polygon points="230,110 300,150 230,190 160,150" fill="#e6f4f2" stroke="#0f766e"/>
+        <text x="230" y="146" text-anchor="middle">Regelbasierte</text>
+        <text x="230" y="162" text-anchor="middle">Prüfung</text>
+        <!-- Zusage -->
+        <rect x="400" y="20" width="150" height="50" rx="10" fill="#e6f4f2" stroke="#0f766e"/>
+        <text x="475" y="50" text-anchor="middle">Vorläufige Zusage</text>
+        <!-- Sachbearbeiter -->
+        <rect x="400" y="125" width="150" height="50" rx="10" fill="#fff" stroke="#14213d" stroke-width="2"/>
+        <text x="475" y="155" text-anchor="middle" font-weight="600">Sachbearbeiter</text>
+        <!-- Ablehnung -->
+        <rect x="400" y="230" width="150" height="50" rx="10" fill="#fdecec" stroke="#b91c1c"/>
+        <text x="475" y="252" text-anchor="middle">Ablehnung</text>
+        <text x="475" y="268" text-anchor="middle">mit Gründen</text>
+        <!-- Kunde antwortet -->
+        <rect x="610" y="125" width="130" height="50" rx="10" fill="#fff" stroke="#5b6474" stroke-dasharray="4 3"/>
+        <text x="675" y="155" text-anchor="middle">Kunde antwortet</text>
+        <!-- Angebot -->
+        <rect x="610" y="20" width="150" height="50" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+        <text x="685" y="50" text-anchor="middle" font-weight="600">Angebot</text>
+        <!-- Status -->
+        <rect x="790" y="12" width="140" height="66" rx="10" fill="#f6f7f9" stroke="#5b6474" stroke-dasharray="4 3"/>
+        <text x="860" y="36" text-anchor="middle" font-size="12">Vertrag · Legitimation</text>
+        <text x="860" y="52" text-anchor="middle" font-size="12">· Auszahlung</text>
+        <text x="860" y="68" text-anchor="middle" font-size="11" fill="#5b6474">nur als Status</text>
+      </g>
+      <g stroke="#5b6474" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+        <path d="M130,150 H158"/>
+        <path d="M265,130 C300,80 340,45 398,45"/>
+        <path d="M300,150 H398"/>
+        <path d="M265,170 C300,220 340,255 398,255"/>
+        <path d="M440,228 V178"/>
+        <path d="M475,123 V72"/>
+        <path d="M510,178 V228"/>
+        <path d="M550,140 H608"/>
+        <path d="M608,162 H552"/>
+        <path d="M550,45 H608"/>
+        <path d="M760,45 H788" stroke-dasharray="4 3"/>
+      </g>
+      <g font-size="11" fill="#5b6474">
+        <text x="300" y="72">klar positiv</text>
+        <text x="318" y="143">Grenzfall</text>
+        <text x="262" y="268">klar negativ</text>
+        <text x="434" y="200" text-anchor="end">Überprüfung</text>
+        <text x="434" y="213" text-anchor="end">beantragt</text>
+        <text x="579" y="134" text-anchor="middle">Rückfrage</text>
+      </g>
+    </svg>
+    <figcaption>Ablauf in V1. Eine Ablehnung kann der Kunde vom Sachbearbeiter überprüfen lassen; der Sachbearbeiter sagt zu, lehnt ab oder fragt nach.</figcaption>
+  </figure>
+  <p>Die Prüfung folgt festen, versionierten Regeln: KO-Kriterien, Auskunft einer simulierten Auskunftei, Haushaltsrechnung, Belastungsquote und Entscheidungstabelle. Jede Entscheidung speichert Regelwerk-Version, Eingangswerte, ausgelöste Regeln und Zeitpunkt.</p>
+</section>
+
+<section id="abgrenzung">
+  <h2>Abgrenzung</h2>
+  <table>
+    <thead><tr><th>Alternative</th><th>Warum nicht</th></tr></thead>
+    <tbody>
+      <tr><td>Bisherigen Prozess weiterführen</td><td>Liefert die seit 20.11.2026 geforderten Nachweise nicht</td></tr>
+      <tr><td>Scoring als Blackbox (eingekaufte Software, intern nicht erklärbar)</td><td>Erläuterungspflicht und menschliches Eingreifen lassen sich nur mühsam nachrüsten</td></tr>
+      <tr><td>KI-Scoring</td><td>Gilt ab 02.12.2027 als Hochrisiko-KI nach AI Act (Anhang III Nr. 5 b) und bringt entsprechende Pflichten</td></tr>
+    </tbody>
+  </table>
+  <p class="edge">Der Vorsprung von MyCredit: erklärbar ab dem ersten Tag.</p>
+  <p>Jede Regel hat eine ID und einen verständlichen Grundtext. Die Rechte des Kunden (Erläuterung, Standpunkt, Prüfung durch eine Person) sind Teil des Ablaufs und keine nachträgliche Ausnahme. Eine regelbasierte Prüfung ohne KI hält V1 aus dem Hochrisiko-Regime heraus.</p>
+</section>
+
+<section id="zielgruppen">
+  <h2>Zielgruppen</h2>
+  <div class="cols">
+    <div class="card"><h3>Kunde (Antragsteller)</h3><p>Volljährig, Wohnsitz in Deutschland, braucht zwischen 1.000 und 50.000 € für einen konkreten Zweck, etwa ein Auto oder eine Küche. Will online in wenigen Minuten wissen, ob es klappt, was es kostet und, bei einer Ablehnung, warum.</p><p><b>Gut ist es, wenn</b> er nie raten muss, wie es weitergeht.</p></div>
+    <div class="card"><h3>Sachbearbeiter Kreditprüfung</h3><p>Bearbeitet Grenzfälle und Überprüfungen auf Kundenwunsch. Will auf einen Blick sehen, warum das System den Fall nicht selbst entschieden hat, und seine Entscheidung sauber begründen.</p><p><b>Gut ist es, wenn</b> er keine eindeutigen Fälle mehr sieht und jede Entscheidung später belegen kann.</p></div>
+    <div class="card sec"><h3>Sekundär: Revision und Aufsicht</h3><p>Prüft im Nachhinein, ob jede Entscheidung dem damals gültigen Regelwerk entsprach. In V1 ohne eigene Sicht, nur über den Verlauf je Antrag.</p></div>
+  </div>
+</section>
+
+<section id="erfolgskriterien">
+  <h2>Erfolgskriterien</h2>
+  <p>Erfolgskriterien der Bank für V1:</p>
+  <div class="crit" id="EK-1"><span class="id">EK-1</span><div><b>Lückenlose Dokumentation</b>Jede Entscheidung, automatisch oder manuell, enthält Regelwerk-Version, Eingangswerte, ausgelöste Regeln und Zeitpunkt. Eine manuelle Entscheidung enthält zusätzlich Begründung und Bearbeiter.</div></div>
+  <div class="crit" id="EK-2"><span class="id">EK-2</span><div><b>Verständliche Gründe</b>Jede Ablehnung nennt alle zutreffenden Gründe in Alltagssprache, ohne Regel-IDs.</div></div>
+  <div class="crit" id="EK-3"><span class="id">EK-3</span><div><b>Mensch auf Verlangen</b>Nach jeder automatischen Entscheidung erfährt der Kunde von seinem Recht auf Prüfung durch eine Person. Eine beantragte Überprüfung erscheint in der Arbeitsliste des Sachbearbeiters.</div></div>
+  <div class="crit" id="EK-4"><span class="id">EK-4</span><div><b>Klare Fälle ohne Sachbearbeiter</b>Anträge, die eindeutig in die Entscheidungstabelle fallen, entscheidet das System ohne manuellen Schritt. Eine Zielquote ist bewusst nicht gesetzt, da die Bank fiktiv ist.</div></div>
+  <div class="crit" id="EK-5"><span class="id">EK-5</span><div><b>Keine unzulässigen Daten</b>Das Datenmodell enthält keine besonderen Kategorien nach Art. 9 DSGVO und keine Daten aus sozialen Netzwerken. Der Score der simulierten Auskunftei ist ein vorgegebener Wert; seine erklärten Kriterien schließen Alter, Geschlecht, Name, Anschrift und Kontoumsätze aus.</div></div>
+</section>
+
+<section id="umfang">
+  <h2>Umfang</h2>
+  <div class="scope">
+    <div class="in">
+      <h3 style="margin-top:0">In V1</h3>
+      <ul>
+        <li><b>Antrag:</b> manuelle Eingabe von Person, Beschäftigung, Einkommen, Ausgaben, bestehenden Krediten und Kreditwunsch. Produktrahmen 1.000–50.000 € und 12–84 Monate. Verwendungszweck als feste Liste ohne sensible Kategorien. Einwilligungen zur Datenverarbeitung und zur Auskunftei-Abfrage.</li>
+        <li><b>Prüfung:</b> KO-Kriterien, simulierte Auskunftei mit vorgegebenem Score und Merkmalen, Haushaltsrechnung mit Lebenshaltungspauschale als Parameter, Belastungsquote, Entscheidungstabelle nach dem Maßstab „Rückzahlung wahrscheinlich“.</li>
+        <li><b>Sachbearbeiter-Ansicht:</b> Arbeitsliste, Detailansicht mit allen Kennzahlen und Regeln, Entscheidung mit Pflichtbegründung, Rückfrage an den Kunden, Kennzeichnung „Überprüfung auf Kundenwunsch“, Verlauf je Antrag.</li>
+        <li><b>Mitteilung:</b> „vorläufige Zusage“ oder Ablehnung mit verständlichen Gründen, bei Bedarf mit Verweis auf eine Schuldnerberatung. Hinweis auf die Rechte nach jeder automatischen Entscheidung. Der Kunde kann seinen Standpunkt angeben.</li>
+        <li><b>Angebot:</b> Sollzins nach Score, effektiver Jahreszins, Monatsrate, Gesamtbetrag, Ratenplan, Hinweis auf das 14-tägige Widerrufsrecht. V1 berechnet keine Gebühren. Auf der Startseite ein repräsentatives Beispiel mit Zwei-Drittel-Zins.</li>
+        <li><b>Vertrag, Legitimation, Auszahlung:</b> nur als Status angedeutet, ohne eigene Funktion.</li>
+      </ul>
+    </div>
+    <div class="out">
+      <h3 style="margin-top:0">Nicht in V1</h3>
+      <ul>
+        <li>KI-Komponenten jeder Art, etwa KI-Scoring oder das Auslesen von Gehaltsnachweisen.</li>
+        <li>Kontoblick (digitaler Einblick ins Girokonto).</li>
+        <li>Echte Auskunftei, eigenes Backend, echte Anmeldung, Zahlungsverkehr, echte Unterschrift und Videoident.</li>
+        <li>Vollständige Europäische Standardinformationen nach gesetzlichem Muster.</li>
+        <li>Weitere Produkte.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="vision">
+  <h2>Vision</h2>
+  <p>Wenn V1 trägt, hat die Bank drei bewertete Ausbaustufen:</p>
+  <ol>
+    <li><b>Kontoblick mit Datenfilter:</b> spart dem Kunden die Eingabe, verlangt aber das Herausfiltern von Art.-9-Daten aus den Kontoumsätzen.</li>
+    <li><b>KI-Komponente:</b> zum Beispiel Gehaltsnachweise auslesen. Ab 02.12.2027 ist vorher zu klären, ob sie unter Hochrisiko-KI fällt.</li>
+    <li><b>Zweites Produkt:</b> gleicher Prozess, anderes Regelwerk, zum Beispiel eine Risikolebensversicherung mit Gesundheitsfragen statt Haushaltsrechnung.</li>
+  </ol>
+</section>
+
+<section id="offene-fragen">
+  <h2>Offene Fragen</h2>
+  <p>Alle sind geklärt (Stand 08.12.2026).</p>
+  <table>
+    <thead><tr><th>Nr.</th><th>Frage</th><th>Entscheidung</th></tr></thead>
+    <tbody>
+      <tr id="OF-1"><td><span class="id of">OF-1</span></td><td>Feldliste der Europäischen Standardinformationen nach aktueller Fassung (Art. 247 EGBGB)</td><td>Keine vollständigen Europäischen Standardinformationen; das Angebot zeigt die Konditionen und den Widerrufshinweis.</td></tr>
+      <tr id="OF-3"><td><span class="id of">OF-3</span></td><td>Effektiver Jahreszins: genaue Berechnungsmethode nach PAngV (V1 ohne Gebühren)</td><td>Zinseszins-Gleichung der PAngV aus Kreditbetrag und gleichen Monatsraten, erste Rate nach einem Monat, zwei Nachkommastellen.</td></tr>
+      <tr id="OF-4"><td><span class="id of">OF-4</span></td><td>Score-Schwellen, Probezeit, Liste harter und weicher Negativmerkmale: keine öffentlichen Quellen, für die fiktive Bank festlegen</td><td>Die Werte aus den Feature-Dateien 02 bis 04 gelten als Regelwerk Version 1, ohne Probezeit-Regel.</td></tr>
+    </tbody>
+  </table>
+  <h3>Folgeaufgaben für die Feature-Dateien</h3>
+  <p>Alle erledigt:</p>
+  <div class="crit" id="FA-1"><span class="id">FA-1</span><div><b>Rechte-Hinweis auch bei Zusage</b><code>06-mitteilung.feature</code> zeigt den Hinweis auf die Prüfung durch eine Person nach <em>jeder</em> automatischen Entscheidung, nicht nur bei Ablehnung (Recherche E3).</div></div>
+  <div class="crit" id="FA-2"><span class="id">FA-2</span><div><b>Effektiver Jahreszins im Angebot</b><code>04-entscheidung.feature</code> und <code>06-mitteilung.feature</code> enthalten den effektiven Jahreszins.</div></div>
+</section>
+
+<div class="divider">Ab hier: Projektebene, nicht fiktive Bank</div>
+
+<section id="referenzprojekt" class="metasec">
+  <h2>Rahmen als Referenzprojekt</h2>
+  <div class="notice">Alles oberhalb dieser Linie beschreibt das Produkt einer <b>fiktiven Bank</b>. Dieser Abschnitt beschreibt, wozu das Projekt tatsächlich dient.</div>
+  <p><b>Zweck:</b> Ein öffentlich einsehbares Referenzprojekt (GitHub-Repository und lauffähige App auf GitHub Pages). Es zeigt die durchgängige Kette eines Business Analysten im KI-nativen Arbeiten:</p>
+  <div class="chain"><span>Problem</span><i>→</i><span>Prozess</span><i>→</i><span>Anforderungen</span><i>→</i><span>Specs</span><i>→</i><span>Agent baut</span><i>→</i><span>Tests prüfen gegen Specs</span><i>→</i><span>laufende App</span></div>
+  <h3>Wahrheitsregel</h3>
+  <ul>
+    <li>Eigenes Demonstrationsprojekt, mit Claude Code gebaut; kein Kundenprojekt.</li>
+    <li>Bank, Produkte und Auskunftei sind fiktiv. Es gibt keine echten Marken und keine echten Kundendaten.</li>
+    <li>Zinsen, Score und Schwellwerte sind Beispielwerte. Sie sind keine Empfehlung für eine reale Kreditvergabe und keine Rechtsberatung.</li>
+  </ul>
+  <h3>Ziele</h3>
+  <div class="crit"><span class="id rz">RZ-1</span><div><b>Specs sind führend</b>Fachliche Logik entsteht nur aus einer Spec. Ändert sich eine Anforderung, wird zuerst die Spec geändert.</div></div>
+  <div class="crit"><span class="id rz">RZ-2</span><div><b>Spec-as-Code</b>Prozess und Status (Diagramme in Brief und PRD), Datenmodell (JSON Schema), Regeln und Schwellen (Regelwerk als JSON) und Akzeptanzkriterien (Gherkin) liegen als Dateien vor.</div></div>
+  <div class="crit"><span class="id rz">RZ-3</span><div><b>Agent gesteuert</b>Ein KI-Agent baut App und Tests aus den Specs; die Anforderungen und die Prüfung des Ergebnisses bleiben beim Menschen.</div></div>
+  <div class="crit"><span class="id rz">RZ-4</span><div><b>Fachliche Tiefe</b>Regeln und Pflichtinhalte orientieren sich an der deutschen Praxis, mit Quellen in der verlinkten Recherche. Rechtlich geprüft sind sie nicht.</div></div>
+  <h3>Erfolgskriterien</h3>
+  <ul>
+    <li>Alle Gherkin-Szenarien laufen bei der Entwicklung automatisiert und sind grün.</li>
+    <li>Jede Regel im Code lässt sich auf eine Spec und jede Spec auf eine Quelle oder Annahme zurückführen.</li>
+    <li>Die App läuft öffentlich im Browser, ohne Installation.</li>
+  </ul>
+  <p><b>Umfang der Veröffentlichung:</b> Quellcode, Tests, Specs und die Arbeitsunterlagen (Epics, Stories, Pläne) liegen im öffentlichen Repository. Die Annahmen-Datei und die Arbeitsnotizen sind nicht enthalten. Alle Rechte sind vorbehalten.</p>
+</section>
+
+</main>
+<footer>Ansicht von <a href="brief-mycredit.md">brief-mycredit.md</a> · Status: final · Keine Rechtsberatung, keine Grundlage für eine echte Kreditvergabe.</footer>
+
+<script>
+  const links=[...document.querySelectorAll('nav a')];
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

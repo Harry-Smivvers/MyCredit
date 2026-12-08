@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mycredit.invalid/specs/schema/laender.json",
+  "title": "Wohnsitzland",
+  "description": "Alle Länder nach ISO 3166-1 alpha-2 mit deutschem Namen, alphabetisch nach Namen sortiert. Erzeugt mit scripts/erzeuge-laender.ts aus i18n-iso-countries.",
+  "type": "string",
+  "oneOf": [
+    {
+      "const": "AF",
+      "title": "Afghanistan"
+    },
+    {
+      "const": "EG",
+      "title": "Ägypten"
+    },
+    {
+      "const": "AX",
+      "title": "Åland"
+    },
+    {
+      "const": "AL",
+      "title": "Albanien"
+    },
+    {
+      "const": "DZ",
+      "title": "Algerien"
+    },
+    {
+      "const": "AS",
+      "title": "Amerikanisch-Samoa"
+    },
+    {
+      "const": "VI",
+      "title": "Amerikanische Jungferninseln"
+    },
+    {
+      "const": "UM",
+      "title": "Amerikanische Überseeinseln"
+    },
+    {
+      "const": "AD",
+      "title": "Andorra"
+    },
+    {
+      "const": "AO",
+      "title": "Angola"
+    },
+    {
+      "const": "AI",
+      "title": "Anguilla"
+    },
+    {
+      "const": "AQ",
+      "title": "Antarktis"
+    },
+    {
+      "const": "AG",
+      "title": "Antigua und Barbuda"
+    },
+    {
+      "const": "GQ",
+      "title": "Äquatorialguinea"
+    },
+    {
+      "const": "AR",
+      "title": "Argentinien"
+    },
+    {
+      "const": "AM",
+      "title": "Armenien"
+    },
+    {
+      "const": "AW",
+      "title": "Aruba"
+    },
+    {
+      "const": "AZ",
+      "title": "Aserbaidschan"
+    },
+    {
+      "const": "ET",
+      "title": "Äthiopien"
+    },
+    {
+      "const": "AU",
+      "title": "Australien"
+    },
+    {
+      "const": "BS",
+      "title": "Bahamas"
+    },
+    {
+      "const": "BH",
+      "title": "Bahrain"
+    },
+    {
+      "const": "BD",
+      "title": "Bangladesch"
+    },
+    {
+      "const": "BB",
+      "title": "Barbados"
+    },
+    {
+      "const": "BY",
+      "title": "Belarus"
+    },
+    {
+      "const": "BE",
+      "title": "Belgien"
+    },
+    {
+      "const": "BZ",
+      "title": "Belize"
+    },
+    {
+      "const": "BJ",
+      "title": "Benin"
+    },
+    {
+      "const": "BM",
+      "title": "Bermuda"
+    },
+    {
+      "const": "BT",
+      "title": "Bhutan"
+    },
+    {
+      "const": "BO",
+      "title": "Bolivien"
+    },
+    {
+      "const": "BQ",
+      "title": "Bonaire, Sint Eustatius und Saba"
+    },
+    {
+      "const": "BA",
+      "title": "Bosnien und Herzegowina"
+    },
+    {
+      "const": "BW",
+      "title": "Botswana"
+    },
+    {
+      "const": "BV",
+      "title": "Bouvetinsel"
+    },
+    {
+      "const": "BR",
+      "title": "Brasilien"
+    },
+    {
+      "const": "VG",
+      "title": "Britische Jungferninseln"
+    },
+    {
+      "const": "IO",
+      "title": "Britisches Territorium im Indischen Ozean"
+    },
+    {
+      "const": "BN",
+      "title": "Brunei Darussalam"
+    },
+    {
+      "const": "BG",
+      "title": "Bulgarien"
+    },
+    {
+      "const": "BF",
+      "title": "Burkina Faso"
+    },
+    {
+      "const": "BI",
+      "title": "Burundi"
+    },
+    {
+      "const": "CL",
+      "title": "Chile"
+    },
+    {
+      "const": "CN",
+      "title": "China"
+    },
+    {
+      "const": "CK",
+      "title": "Cookinseln"
+    },
+    {
+      "const": "CR",
+      "title": "Costa Rica"
+    },
+    {
+      "const": "CW",
+      "title": "Curaçao"
+    },
+    {
+      "const": "DK",
+      "title": "Dänemark"
+    },
+    {
+      "const": "DE",
+      "title": "Deutschland"
+    },
+    {
+      "const": "DM",
+      "title": "Dominica"
+    },
+    {
+      "const": "DO",
+      "title": "Dominikanische Republik"
+    },
+    {
+      "const": "DJ",
+      "title": "Dschibuti"
+    },
+    {
+      "const": "EC",
+      "title": "Ecuador"
+    },
+    {
+      "const": "SV",
+      "title": "El Salvador"
+    },
+    {
+      "const": "CI",
+      "title": "Elfenbeinküste"
+    },
+    {
+      "const": "ER",
+      "title": "Eritrea"
+    },
+    {
+      "const": "EE",
+      "title": "Estland"
+    },
+    {
+      "const": "SZ",
+      "title": "Eswatini"
+    },
+    {
+      "const": "FK",
+      "title": "Falklandinseln"
+    },
+    {
+      "const": "FO",
+      "title": "Färöer"
+    },
+    {
+      "const": "FJ",
+      "title": "Fidschi"
+    },
+    {
+      "const": "FI",
+      "title": "Finnland"
+    },
+    {
+      "const": "FR",
+      "title": "Frankreich"
+    },
+    {
+      "const": "GF",
+      "title": "Französisch-Guayana"
+    },
+    {
+      "const": "PF",
+      "title": "Französisch-Polynesien"
+    },
+    {
+      "const": "TF",
+      "title": "Französische Süd- und Antarktisgebiete"
+    },
+    {
+      "const": "GA",
+      "title": "Gabun"
+    },
+    {
+      "const": "GM",
+      "title": "Gambia"
+    },
+    {
+      "const": "GE",
+      "title": "Georgien"
+    },
+    {
+      "const": "GH",
+      "title": "Ghana"
+    },
+    {
+      "const": "GI",
+      "title": "Gibraltar"
+    },
+    {
+      "const": "GD",
+      "title": "Grenada"
+    },
+    {
+      "const": "GR",
+      "title": "Griechenland"
+    },
+    {
+      "const": "GL",
+      "title": "Grönland"
+    },
+    {
+      "const": "GP",
+      "title": "Guadeloupe"
+    },
+    {
+      "const": "GU",
+      "title": "Guam"
+    },
+    {
+      "const": "GT",
+      "title": "Guatemala"
+    },
+    {
+      "const": "GG",
+      "title": "Guernsey"
+    },
+    {
+      "const": "GN",
+      "title": "Guinea"
+    },
+    {
+      "const": "GW",
+      "title": "Guinea-Bissau"
+    },
+    {
+      "const": "GY",
+      "title": "Guyana"
+    },
+    {
+      "const": "HT",
+      "title": "Haiti"
+    },
+    {
+      "const": "HM",
+      "title": "Heard und McDonaldinseln"
+    },
+    {
+      "const": "HN",
+      "title": "Honduras"
+    },
+    {
+      "const": "HK",
+      "title": "Hongkong"
+    },
+    {
+      "const": "IN",
+      "title": "Indien"
+    },
+    {
+      "const": "ID",
+      "title": "Indonesien"
+    },
+    {
+      "const": "IM",
+      "title": "Insel Man"
+    },
+    {
+      "const": "IQ",
+      "title": "Irak"
+    },
+    {
+      "const": "IR",
+      "title": "Iran"
+    },
+    {
+      "const": "IE",
+      "title": "Irland"
+    },
+    {
+      "const": "IS",
+      "title": "Island"
+    },
+    {
+      "const": "IL",
+      "title": "Israel"
+    },
+    {
+      "const": "IT",
+      "title": "Italien"
+    },
+    {
+      "const": "JM",
+      "title": "Jamaika"
+    },
+    {
+      "const": "JP",
+      "title": "Japan"
+    },
+    {
+      "const": "YE",
+      "title": "Jemen"
+    },
+    {
+      "const": "JE",
+      "title": "Jersey"
+    },
+    {
+      "const": "JO",
+      "title": "Jordanien"
+    },
+    {
+      "const": "KY",
+      "title": "Kaimaninseln"
+    },
+    {
+      "const": "KH",
+      "title": "Kambodscha"
+    },
+    {
+      "const": "CM",
+      "title": "Kamerun"
+    },
+    {
+      "const": "CA",
+      "title": "Kanada"
+    },
+    {
+      "const": "CV",
+      "title": "Kap Verde"
+    },
+    {
+      "const": "KZ",
+      "title": "Kasachstan"
+    },
+    {
+      "const": "QA",
+      "title": "Katar"
+    },
+    {
+      "const": "KE",
+      "title": "Kenia"
+    },
+    {
+      "const": "KG",
+      "title": "Kirgisistan"
+    },
+    {
+      "const": "KI",
+      "title": "Kiribati"
+    },
+    {
+      "const": "CC",
+      "title": "Kokosinseln"
+    },
+    {
+      "const": "CO",
+      "title": "Kolumbien"
+    },
+    {
+      "const": "KM",
+      "title": "Komoren"
+    },
+    {
+      "const": "CD",
+      "title": "Kongo"
+    },
+    {
+      "const": "HR",
+      "title": "Kroatien"
+    },
+    {
+      "const": "CU",
+      "title": "Kuba"
+    },
+    {
+      "const": "KW",
+      "title": "Kuwait"
+    },
+    {
+      "const": "LA",
+      "title": "Laos"
+    },
+    {
+      "const": "LS",
+      "title": "Lesotho"
+    },
+    {
+      "const": "LV",
+      "title": "Lettland"
+    },
+    {
+      "const": "LB",
+      "title": "Libanon"
+    },
+    {
+      "const": "LR",
+      "title": "Liberia"
+    },
+    {
+      "const": "LY",
+      "title": "Libyen"
+    },
+    {
+      "const": "LI",
+      "title": "Liechtenstein"
+    },
+    {
+      "const": "LT",
+      "title": "Litauen"
+    },
+    {
+      "const": "LU",
+      "title": "Luxemburg"
+    },
+    {
+      "const": "MO",
+      "title": "Macao"
+    },
+    {
+      "const": "MG",
+      "title": "Madagaskar"
+    },
+    {
+      "const": "MW",
+      "title": "Malawi"
+    },
+    {
+      "const": "MY",
+      "title": "Malaysia"
+    },
+    {
+      "const": "MV",
+      "title": "Malediven"
+    },
+    {
+      "const": "ML",
+      "title": "Mali"
+    },
+    {
+      "const": "MT",
+      "title": "Malta"
+    },
+    {
+      "const": "MA",
+      "title": "Marokko"
+    },
+    {
+      "const": "MH",
+      "title": "Marshallinseln"
+    },
+    {
+      "const": "MQ",
+      "title": "Martinique"
+    },
+    {
+      "const": "MR",
+      "title": "Mauretanien"
+    },
+    {
+      "const": "MU",
+      "title": "Mauritius"
+    },
+    {
+      "const": "YT",
+      "title": "Mayotte"
+    },
+    {
+      "const": "MX",
+      "title": "Mexiko"
+    },
+    {
+      "const": "FM",
+      "title": "Mikronesien"
+    },
+    {
+      "const": "MD",
+      "title": "Moldawien"
+    },
+    {
+      "const": "MC",
+      "title": "Monaco"
+    },
+    {
+      "const": "MN",
+      "title": "Mongolei"
+    },
+    {
+      "const": "ME",
+      "title": "Montenegro"
+    },
+    {
+      "const": "MS",
+      "title": "Montserrat"
+    },
+    {
+      "const": "MZ",
+      "title": "Mosambik"
+    },
+    {
+      "const": "MM",
+      "title": "Myanmar"
+    },
+    {
+      "const": "NA",
+      "title": "Namibia"
+    },
+    {
+      "const": "NR",
+      "title": "Nauru"
+    },
+    {
+      "const": "NP",
+      "title": "Nepal"
+    },
+    {
+      "const": "NC",
+      "title": "Neukaledonien"
+    },
+    {
+      "const": "NZ",
+      "title": "Neuseeland"
+    },
+    {
+      "const": "NI",
+      "title": "Nicaragua"
+    },
+    {
+      "const": "NL",
+      "title": "Niederlande"
+    },
+    {
+      "const": "NE",
+      "title": "Niger"
+    },
+    {
+      "const": "NG",
+      "title": "Nigeria"
+    },
+    {
+      "const": "NU",
+      "title": "Niue"
+    },
+    {
+      "const": "KP",
+      "title": "Nordkorea"
+    },
+    {
+      "const": "MP",
+      "title": "Nördliche Marianen"
+    },
+    {
+      "const": "MK",
+      "title": "Nordmazedonien"
+    },
+    {
+      "const": "NF",
+      "title": "Norfolkinsel"
+    },
+    {
+      "const": "NO",
+      "title": "Norwegen"
+    },
+    {
+      "const": "OM",
+      "title": "Oman"
+    },
+    {
+      "const": "AT",
+      "title": "Österreich"
+    },
+    {
+      "const": "TL",
+      "title": "Osttimor"
+    },
+    {
+      "const": "PK",
+      "title": "Pakistan"
+    },
+    {
+      "const": "PW",
+      "title": "Palau"
+    },
+    {
+      "const": "PA",
+      "title": "Panama"
+    },
+    {
+      "const": "PG",
+      "title": "Papua-Neuguinea"
+    },
+    {
+      "const": "PY",
+      "title": "Paraguay"
+    },
+    {
+      "const": "PE",
+      "title": "Peru"
+    },
+    {
+      "const": "PH",
+      "title": "Philippinen"
+    },
+    {
+      "const": "PN",
+      "title": "Pitcairninseln"
+    },
+    {
+      "const": "PL",
+      "title": "Polen"
+    },
+    {
+      "const": "PT",
+      "title": "Portugal"
+    },
+    {
+      "const": "PR",
+      "title": "Puerto Rico"
+    },
+    {
+      "const": "CG",
+      "title": "Republik Kongo"
+    },
+    {
+      "const": "RE",
+      "title": "Réunion"
+    },
+    {
+      "const": "RW",
+      "title": "Ruanda"
+    },
+    {
+      "const": "RO",
+      "title": "Rumänien"
+    },
+    {
+      "const": "RU",
+      "title": "Russische Föderation"
+    },
+    {
+      "const": "BL",
+      "title": "Saint-Barthélemy"
+    },
+    {
+      "const": "MF",
+      "title": "Saint-Martin"
+    },
+    {
+      "const": "PM",
+      "title": "Saint-Pierre und Miquelon"
+    },
+    {
+      "const": "SB",
+      "title": "Salomonen"
+    },
+    {
+      "const": "ZM",
+      "title": "Sambia"
+    },
+    {
+      "const": "WS",
+      "title": "Samoa"
+    },
+    {
+      "const": "SM",
+      "title": "San Marino"
+    },
+    {
+      "const": "ST",
+      "title": "São Tomé und Príncipe"
+    },
+    {
+      "const": "SA",
+      "title": "Saudi-Arabien"
+    },
+    {
+      "const": "SE",
+      "title": "Schweden"
+    },
+    {
+      "const": "CH",
+      "title": "Schweiz"
+    },
+    {
+      "const": "SN",
+      "title": "Senegal"
+    },
+    {
+      "const": "RS",
+      "title": "Serbien"
+    },
+    {
+      "const": "SC",
+      "title": "Seychellen"
+    },
+    {
+      "const": "SL",
+      "title": "Sierra Leone"
+    },
+    {
+      "const": "ZW",
+      "title": "Simbabwe"
+    },
+    {
+      "const": "SG",
+      "title": "Singapur"
+    },
+    {
+      "const": "SX",
+      "title": "Sint Maarten"
+    },
+    {
+      "const": "SK",
+      "title": "Slowakei"
+    },
+    {
+      "const": "SI",
+      "title": "Slowenien"
+    },
+    {
+      "const": "SO",
+      "title": "Somalia"
+    },
+    {
+      "const": "ES",
+      "title": "Spanien"
+    },
+    {
+      "const": "LK",
+      "title": "Sri Lanka"
+    },
+    {
+      "const": "SH",
+      "title": "St. Helena"
+    },
+    {
+      "const": "KN",
+      "title": "St. Kitts und Nevis"
+    },
+    {
+      "const": "LC",
+      "title": "St. Lucia"
+    },
+    {
+      "const": "VC",
+      "title": "St. Vincent und die Grenadinen"
+    },
+    {
+      "const": "PS",
+      "title": "Staat Palästina"
+    },
+    {
+      "const": "ZA",
+      "title": "Südafrika"
+    },
+    {
+      "const": "SD",
+      "title": "Sudan"
+    },
+    {
+      "const": "GS",
+      "title": "Südgeorgien und die Südlichen Sandwichinseln"
+    },
+    {
+      "const": "KR",
+      "title": "Südkorea"
+    },
+    {
+      "const": "SS",
+      "title": "Südsudan"
+    },
+    {
+      "const": "SR",
+      "title": "Suriname"
+    },
+    {
+      "const": "SJ",
+      "title": "Svalbard und Jan Mayen"
+    },
+    {
+      "const": "SY",
+      "title": "Syrien, Arabische Republik"
+    },
+    {
+      "const": "TJ",
+      "title": "Tadschikistan"
+    },
+    {
+      "const": "TW",
+      "title": "Taiwan"
+    },
+    {
+      "const": "TZ",
+      "title": "Tansania, Vereinigte Republik"
+    },
+    {
+      "const": "TH",
+      "title": "Thailand"
+    },
+    {
+      "const": "TG",
+      "title": "Togo"
+    },
+    {
+      "const": "TK",
+      "title": "Tokelau"
+    },
+    {
+      "const": "TO",
+      "title": "Tonga"
+    },
+    {
+      "const": "TT",
+      "title": "Trinidad und Tobago"
+    },
+    {
+      "const": "TD",
+      "title": "Tschad"
+    },
+    {
+      "const": "CZ",
+      "title": "Tschechische Republik"
+    },
+    {
+      "const": "TN",
+      "title": "Tunesien"
+    },
+    {
+      "const": "TR",
+      "title": "Türkei"
+    },
+    {
+      "const": "TM",
+      "title": "Turkmenistan"
+    },
+    {
+      "const": "TC",
+      "title": "Turks- und Caicosinseln"
+    },
+    {
+      "const": "TV",
+      "title": "Tuvalu"
+    },
+    {
+      "const": "UG",
+      "title": "Uganda"
+    },
+    {
+      "const": "UA",
+      "title": "Ukraine"
+    },
+    {
+      "const": "HU",
+      "title": "Ungarn"
+    },
+    {
+      "const": "UY",
+      "title": "Uruguay"
+    },
+    {
+      "const": "UZ",
+      "title": "Usbekistan"
+    },
+    {
+      "const": "VU",
+      "title": "Vanuatu"
+    },
+    {
+      "const": "VA",
+      "title": "Vatikanstadt"
+    },
+    {
+      "const": "VE",
+      "title": "Venezuela"
+    },
+    {
+      "const": "AE",
+      "title": "Vereinigte Arabische Emirate"
+    },
+    {
+      "const": "US",
+      "title": "Vereinigte Staaten von Amerika"
+    },
+    {
+      "const": "GB",
+      "title": "Vereinigtes Königreich"
+    },
+    {
+      "const": "VN",
+      "title": "Vietnam"
+    },
+    {
+      "const": "WF",
+      "title": "Wallis und Futuna"
+    },
+    {
+      "const": "CX",
+      "title": "Weihnachtsinsel"
+    },
+    {
+      "const": "EH",
+      "title": "Westsahara"
+    },
+    {
+      "const": "CF",
+      "title": "Zentralafrikanische Republik"
+    },
+    {
+      "const": "CY",
+      "title": "Zypern"
+    }
+  ]
+}

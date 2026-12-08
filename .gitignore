@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+test-results/
+playwright-report/
+
+# Bleiben nur lokal
+docs/**/annahmen.md
+.memlog.md
+veroeffentlichung/

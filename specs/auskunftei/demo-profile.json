@@ -1,0 +1,15 @@
+{
+  "standard": "unauffaellig",
+  "score": { "min": 0, "max": 1000 },
+  "profile": [
+    { "id": "unauffaellig", "titel": "Unauffällig", "score": 720, "merkmale": [] },
+    { "id": "sehr-gut", "titel": "Sehr gut", "score": 800, "merkmale": [] },
+    { "id": "mittel", "titel": "Mittel", "score": 520, "merkmale": [] },
+    { "id": "niedrig", "titel": "Niedrig", "score": 400, "merkmale": [] },
+    { "id": "viele-anfragen", "titel": "Viele Kreditanfragen", "score": 640, "merkmale": ["Mehrere Kreditanfragen in den letzten 12 Monaten"] },
+    { "id": "privatinsolvenz", "titel": "Privatinsolvenz", "score": 250, "merkmale": ["Privatinsolvenz"] },
+    { "id": "eidesstattliche-versicherung", "titel": "Eidesstattliche Versicherung", "score": 260, "merkmale": ["Eidesstattliche Versicherung"] },
+    { "id": "haftbefehl", "titel": "Haftbefehl", "score": 220, "merkmale": ["Haftbefehl zur Vermögensauskunft"] },
+    { "id": "gekuendigter-kredit", "titel": "Gekündigter Kredit", "score": 300, "merkmale": ["Gekündigter Kredit"] }
+  ]
+}

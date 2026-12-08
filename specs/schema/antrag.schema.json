@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mycredit.invalid/specs/schema/antrag.schema.json",
+  "x-schemaVersion": 1,
+  "title": "Kreditantrag",
+  "description": "Ein eingereichter Kreditantrag in MyCredit. Enthält nur Angaben, die für Identifikation, KO-Kriterien und Haushaltsrechnung nötig sind (INV-8). Alle Beträge sind Monatsbeträge bzw. der Kreditbetrag in Euro.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["antragsnummer", "eingereichtAm", "status", "antragsteller", "haushalt", "kreditwunsch", "einwilligungen"],
+  "properties": {
+    "antragsnummer": {
+      "title": "Antragsnummer",
+      "description": "Eindeutige Nummer, die der Kunde nach dem Einreichen erhält. Das Format legt E01-S2 fest.",
+      "type": "string",
+      "minLength": 1
+    },
+    "eingereichtAm": {
+      "title": "Antragstag",
+      "description": "Zeitpunkt des Einreichens als Zeitstempel nach RFC 3339 mit Zeitzone. Stichtag für die Altersprüfung (KO-01) und Sortierung der Arbeitsliste.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string",
+      "oneOf": [
+        { "const": "ERFASST", "title": "Erfasst" },
+        { "const": "MANUELLE_PRUEFUNG", "title": "In manueller Prüfung" },
+        { "const": "RUECKFRAGE", "title": "Rückfrage an den Kunden" },
+        { "const": "ZUGESAGT", "title": "Vorläufige Zusage", "description": "Anzeige nach INV-11; der Code bleibt ZUGESAGT." },
+        { "const": "ABGELEHNT", "title": "Abgelehnt" }
+      ]
+    },
+    "antragsteller": {
+      "title": "Antragsteller",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vorname", "nachname", "geburtsdatum", "wohnsitzland", "beschaeftigungsart"],
+      "properties": {
+        "vorname": { "title": "Vorname", "type": "string", "minLength": 1, "maxLength": 100 },
+        "nachname": { "title": "Nachname", "type": "string", "minLength": 1, "maxLength": 100 },
+        "geburtsdatum": {
+          "title": "Geburtsdatum",
+          "description": "Kalenderdatum JJJJ-MM-TT. Grundlage für die Altersprüfung (KO-01).",
+          "type": "string",
+          "format": "date"
+        },
+        "wohnsitzland": {
+          "title": "Wohnsitzland",
+          "description": "Ländercode nach ISO 3166-1 alpha-2. Grundlage für KO-02 (Wohnsitz in Deutschland = DE).",
+          "$ref": "laender.json"
+        },
+        "beschaeftigungsart": {
+          "title": "Beschäftigungsart",
+          "description": "Wird erfasst, aber von keiner Regel ausgewertet.",
+          "type": "string",
+          "oneOf": [
+            { "const": "ANGESTELLT_UNBEFRISTET", "title": "Angestellt, unbefristet" },
+            { "const": "ANGESTELLT_BEFRISTET", "title": "Angestellt, befristet" },
+            { "const": "BEAMTET", "title": "Beamtet" },
+            { "const": "SELBSTSTAENDIG", "title": "Selbstständig oder freiberuflich" },
+            { "const": "RENTE", "title": "Rente oder Pension" },
+            { "const": "AUSBILDUNG", "title": "In Ausbildung oder Studium" },
+            { "const": "OHNE_BESCHAEFTIGUNG", "title": "Ohne Beschäftigung" }
+          ]
+        }
+      }
+    },
+    "haushalt": {
+      "title": "Haushalt",
+      "description": "Eingangswerte der Haushaltsrechnung. Alle vier Beträge sind Monatsbeträge in Euro; 0 € ist gültig.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nettoeinkommen", "wohnkosten", "sonstigeAusgaben", "kreditraten", "personenImHaushalt"],
+      "properties": {
+        "nettoeinkommen": { "title": "Nettoeinkommen", "description": "Monatliches Nettoeinkommen in Euro.", "type": "number", "minimum": 0 },
+        "wohnkosten": { "title": "Wohnkosten", "description": "Monatliche Wohnkosten (Miete oder Rate inklusive Nebenkosten) in Euro.", "type": "number", "minimum": 0 },
+        "sonstigeAusgaben": { "title": "Sonstige feste Ausgaben", "description": "Sonstige feste monatliche Ausgaben in Euro.", "type": "number", "minimum": 0 },
+        "kreditraten": { "title": "Bestehende Kreditraten", "description": "Summe der monatlichen Raten bestehender Kredite in Euro.", "type": "number", "minimum": 0 },
+        "personenImHaushalt": { "title": "Personen im Haushalt", "description": "Anzahl der Personen im Haushalt einschließlich Antragsteller. Bestimmt die Lebenshaltungspauschale.", "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    },
+    "kreditwunsch": {
+      "title": "Kreditwunsch",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kreditbetrag", "laufzeitMonate", "verwendungszweck"],
+      "properties": {
+        "kreditbetrag": { "title": "Kreditbetrag", "description": "Gewünschter Kreditbetrag in Euro (Produktrahmen 1.000 – 50.000 €, ANNAHME).", "type": "number", "minimum": 1000, "maximum": 50000 },
+        "laufzeitMonate": { "title": "Laufzeit", "description": "Laufzeit in Monaten (Produktrahmen 12 – 84 Monate, ANNAHME).", "type": "integer", "minimum": 12, "maximum": 84 },
+        "verwendungszweck": {
+          "title": "Verwendungszweck",
+          "description": "Feste Liste ohne Kategorien nach Art. 9 DSGVO (INV-8, E01-REQ-10).",
+          "type": "string",
+          "oneOf": [
+            { "const": "FAHRZEUG", "title": "Auto oder Motorrad" },
+            { "const": "MOEBEL", "title": "Möbel und Einrichtung" },
+            { "const": "MODERNISIERUNG", "title": "Modernisierung und Renovierung" },
+            { "const": "ELEKTRONIK", "title": "Elektronik und Haushaltsgeräte" },
+            { "const": "REISE", "title": "Urlaub und Reisen" },
+            { "const": "BILDUNG", "title": "Aus- und Weiterbildung" },
+            { "const": "UMSCHULDUNG", "title": "Umschuldung" },
+            { "const": "FREIE_VERWENDUNG", "title": "Freie Verwendung" }
+          ]
+        }
+      }
+    },
+    "einwilligungen": {
+      "title": "Einwilligungen",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datenverarbeitung", "auskunftei"],
+      "properties": {
+        "datenverarbeitung": { "title": "Zustimmung zur Datenverarbeitung", "description": "Ohne Zustimmung kann kein Antrag eingereicht werden.", "const": true },
+        "auskunftei": { "title": "Einwilligung zur Auskunftei-Abfrage", "description": "Freiwillig; ohne Einwilligung keine Zusage (KO-04).", "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "antragsnummer": "MC-2026-000001",
+  "eingereichtAm": "2026-12-02T10:15:00+01:00",
+  "status": "ERFASST",
+  "antragsteller": {
+    "vorname": "Max",
+    "nachname": "Mustermann",
+    "geburtsdatum": "1990-05-15",
+    "wohnsitzland": "DE",
+    "beschaeftigungsart": "ANGESTELLT_UNBEFRISTET"
+  },
+  "haushalt": {
+    "nettoeinkommen": 3000,
+    "wohnkosten": 900,
+    "sonstigeAusgaben": 200,
+    "kreditraten": 0,
+    "personenImHaushalt": 1
+  },
+  "kreditwunsch": {
+    "kreditbetrag": 10000,
+    "laufzeitMonate": 36,
+    "verwendungszweck": "MODERNISIERUNG"
+  },
+  "einwilligungen": {
+    "datenverarbeitung": true,
+    "auskunftei": true
+  }
+}

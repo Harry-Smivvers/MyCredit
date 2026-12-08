@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Wie MyCredit gebaut wurde – Demo einer fiktiven Bank." />
+    <title>MyCredit – Spec-Driven Development</title>
+    <link rel="stylesheet" href="./src/anleitung.css" />
+  </head>
+  <body>
+    <header class="kopf">
+      <div class="rahmen">
+        <svg class="bildmarke" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="20" stroke="none" />
+          <path d="M12 27V13.5l8 8.5 8-8.5V27" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="kopf-text">
+          <p class="marke">MyCredit</p>
+          <p class="untertitel">Demo einer fiktiven Bank</p>
+        </div>
+        <a class="kopf-link" href="./index.html">Zur App</a>
+      </div>
+    </header>
+
+    <main class="rahmen anleitung">
+      <h1>Spec-Driven Development: So wurde MyCredit gebaut</h1>
+      <p class="demo-hinweis demo-kasten">Eigenes Demonstrationsprojekt, kein Kundenprojekt. Alle Daten und Zinsen sind erfunden, nichts ist rechtlich geprüft.</p>
+      <p class="einleitung">Erst die Spezifikation, dann der Code: MyCredit entstand mit der Methode BMAD und mit Claude Code.</p>
+
+      <nav class="flaeche inhalt" aria-labelledby="inhalt-titel">
+        <h2 id="inhalt-titel">Inhalt</h2>
+        <ol>
+          <li><a href="#sdd">Was heißt Spec-Driven Development?</a></li>
+          <li><a href="#recherche">Recherche und Features in Gherkin</a></li>
+          <li><a href="#planung">Product Brief und PRD</a></li>
+          <li><a href="#umsetzung">Epics und Stories, eines nach dem anderen</a></li>
+          <li><a href="#korrektur">Korrektur-Schleifen</a></li>
+          <li><a href="#rollen">Mensch und KI</a></li>
+          <li><a href="#review">Code-Review</a></li>
+          <li><a href="#qualitaet">Qualität in Zahlen</a></li>
+          <li><a href="#technik">Technik und Grenzen</a></li>
+          <li><a href="#tokens">Token-Verbrauch und was wir daraus gelernt haben</a></li>
+        </ol>
+      </nav>
+
+      <section id="sdd">
+        <h2>Was heißt Spec-Driven Development?</h2>
+        <p>Die Spezifikation ist die Grundlage, nicht ein Nachtrag: Zuerst wird als Datei festgehalten, was gelten soll. Daraus entstehen Code und Tests.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Spezifikationen" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Was wird beschrieben?</th><th scope="col">Als was?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ziele und Umfang</th><td>Product Brief</td></tr>
+              <tr><th scope="row">Anforderungen und Abläufe</th><td>PRD</td></tr>
+              <tr><th scope="row">Verhalten und Akzeptanzkriterien</th><td>Features in Gherkin</td></tr>
+              <tr><th scope="row">Regeln und Schwellen</th><td>Regelwerk als JSON</td></tr>
+              <tr><th scope="row">Datenmodell des Antrags</th><td>JSON Schema</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Das hilft besonders beim Bauen mit KI: Der Auftrag ist eindeutig, und ob er erfüllt ist, lässt sich prüfen.</p>
+      </section>
+
+      <section id="recherche">
+        <h2>1. Recherche und Features in Gherkin</h2>
+        <p>Am Anfang stand die Fachlichkeit: Wie läuft ein Konsumentenkredit in Deutschland ab, wie wird die Kreditwürdigkeit geprüft, welche Rechte hat der Kunde? Die Recherche hält die Antworten mit Quellen fest.</p>
+        <p>Daraus entstanden Features in Gherkin: Beispiele in deutscher Sprache, die Fachseite und Entwicklung gleich verstehen und die sich automatisch ausführen lassen.</p>
+        <div class="flaeche">
+          <p><strong>Muster:</strong> Angenommen eine Ausgangslage, wenn etwas passiert, dann gilt ein bestimmtes Ergebnis.</p>
+        </div>
+      </section>
+
+      <section id="planung">
+        <h2>2. Product Brief und PRD</h2>
+        <ul>
+          <li><strong>Product Brief (BMAD):</strong> Warum gibt es das Produkt, für wen, mit welchen Zielen und in welchem Umfang?</li>
+          <li><strong>PRD (BMAD):</strong> Was muss die Anwendung können? Anforderungen, Abläufe, feste Grundsätze und messbare Ziele.</li>
+        </ul>
+        <p>Beide Dokumente zum Nachlesen:</p>
+        <ul>
+          <li><a href="./docs/initiative-mycredit-v1/brief-mycredit/brief-mycredit.html">Product Brief</a></li>
+          <li><a href="./docs/initiative-mycredit-v1/prd-mycredit/prd-mycredit.html">PRD (Product Requirements Document)</a></li>
+        </ul>
+        <p>Regeln und Datenmodell liegen zusätzlich als Dateien vor: Das Regelwerk mit allen Schwellen als JSON, der Antrag als JSON Schema.</p>
+      </section>
+
+      <section id="umsetzung">
+        <h2>3. Epics und Stories</h2>
+        <p>Das PRD wurde in Epics geschnitten und jedes Epic in Stories. Jede Story ist ein kleiner Schritt, den man für sich prüfen kann.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Epics" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Epic</th><th scope="col">Inhalt</th><th scope="col" class="zahl">Stories</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">E01</th><td>Antrag erfassen</td><td class="zahl">3</td></tr>
+              <tr><th scope="row">E02</th><td>Regelbasierte Prüfung</td><td class="zahl">4</td></tr>
+              <tr><th scope="row">E03</th><td>Mitteilung und Kundenrechte</td><td class="zahl">3</td></tr>
+              <tr><th scope="row">E04</th><td>Arbeitsplatz für die Sachbearbeitung</td><td class="zahl">2</td></tr>
+              <tr><th scope="row">E05</th><td>Angebot</td><td class="zahl">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Für jedes Epic galt derselbe Ablauf. Erst danach begann die Umsetzung des nächsten.</p>
+        <ol>
+          <li><strong>Definieren:</strong> Ziel, Anforderungen und Stories festlegen, Gherkin-Szenarien ergänzen.</li>
+          <li><strong>Umsetzen:</strong> Story für Story programmieren.</li>
+          <li><strong>Testen:</strong> Unit-Tests und die Gherkin-Szenarien mit Cucumber ausführen.</li>
+        </ol>
+      </section>
+
+      <section id="korrektur">
+        <h2>4. Korrektur-Schleifen</h2>
+        <p>Zum Schluss wurde die fertige Anwendung ausprobiert, am Rechner und am Handy. Kleine Korrekturen an Texten, Darstellung und Bedienung folgten in kurzen Schleifen.</p>
+      </section>
+
+      <section id="rollen">
+        <h2>Mensch und KI</h2>
+        <p>Die KI hat viel erarbeitet, die Richtung und die Entscheidungen kamen vom Menschen.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Aufgaben von Mensch und KI" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Aufgabe</th><th scope="col">Mensch</th><th scope="col">KI (Claude Code)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ziel und Umfang</th><td>Vorgeben und entscheiden</td><td>Vorschläge und Entwürfe</td></tr>
+              <tr><th scope="row">Recherche und Spezifikation</th><td>Prüfen und anpassen lassen</td><td>Recherchieren und formulieren</td></tr>
+              <tr><th scope="row">Gestaltung</th><td>Farben, Schrift und Bedienung festlegen</td><td>Umsetzen</td></tr>
+              <tr><th scope="row">Code und Tests</th><td>Aufträge geben</td><td>Programmieren, testen, prüfen</td></tr>
+              <tr><th scope="row">Abnahme</th><td>Am Rechner und am Handy ausprobieren</td><td>Gefundene Punkte korrigieren</td></tr>
+              <tr><th scope="row">Veröffentlichung</th><td>Entscheiden und freigeben</td><td>Dateien vorbereiten</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="review">
+        <h2>Code-Review</h2>
+        <p>Wer Code geschrieben hat, übersieht eigene Fehler leicht. Deshalb gab es zusätzlich ein Review durch einen eigenen KI-Agenten, der an der Umsetzung nicht beteiligt war.</p>
+        <ol>
+          <li>Ein Agent setzt die Story um.</li>
+          <li>Ein zweiter Agent prüft die Änderungen.</li>
+          <li>Gefundene Fehler werden korrigiert, dann laufen die Tests erneut.</li>
+        </ol>
+        <p>Das Review hat echte Fehler gefunden und dabei nur einen kleinen Teil der Tokens gebraucht.</p>
+      </section>
+
+      <section id="qualitaet">
+        <h2>Qualität in Zahlen</h2>
+        <div class="tabelle-rahmen" role="region" aria-label="Qualitätsprüfungen" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Prüfung</th><th scope="col">Was sie zeigt</th><th scope="col">Umfang</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gherkin mit Cucumber</th><td>Das fachliche Verhalten stimmt mit den Features überein</td><td>224 Testfälle</td></tr>
+              <tr><th scope="row">Unit-Tests</th><td>Die einzelnen Bausteine rechnen und reagieren richtig</td><td>572 Tests</td></tr>
+              <tr><th scope="row">Referenzportfolio</th><td>Erfundene Anträge erhalten die von Hand hergeleitete Entscheidung</td><td>50 Anträge</td></tr>
+              <tr><th scope="row">Antwortzeit im Browser</th><td>Vom Absenden bis zum Ergebnis höchstens 3 Sekunden (95 % der Fälle)</td><td>20 Absendungen</td></tr>
+              <tr><th scope="row">Lesbarkeit</th><td>Die Gründe einer Entscheidung sind verständlich geschrieben (Flesch-Index ab 50)</td><td>Alle Grundtexte</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Diese Zahlen belegen, dass die Anwendung tut, was beschrieben ist. Sie belegen nicht, dass die Regeln fachlich oder rechtlich richtig sind.</p>
+      </section>
+
+      <section id="technik">
+        <h2>Technik und Grenzen</h2>
+        <h3>Technik</h3>
+        <ul>
+          <li>Statische Web-App in TypeScript, gebaut mit Vite.</li>
+          <li>Kein Server: Alle Daten bleiben im Browser (localStorage).</li>
+          <li>Der Antrag wird gegen das JSON Schema geprüft.</li>
+          <li>Tests mit Vitest, Cucumber und Playwright.</li>
+        </ul>
+        <h3>Grenzen der Demo</h3>
+        <ul>
+          <li>Keine Anmeldung: Die Rollen lassen sich frei umschalten.</li>
+          <li>Die Auskunftei ist simuliert.</li>
+          <li>Zinsen, Schwellen und Beispieldaten sind erfunden.</li>
+          <li>Nichts ist rechtlich geprüft, es kommt kein Vertrag zustande.</li>
+          <li>Alle Rechte vorbehalten: Der Code darf nicht weiterverwendet werden.</li>
+        </ul>
+        <p>Quellcode, Tests, Specs, Epics und Stories: <a href="https://github.com/Harry-Smivvers/MyCredit">MyCredit auf GitHub</a></p>
+      </section>
+
+      <section id="tokens">
+        <h2>Token-Verbrauch und was wir daraus gelernt haben</h2>
+        <p>Der Einsatz eines Steuerungs-Agenten hat sehr viele Token gekostet. Er startete je Story den Umsetzer und den Reviewer und las dafür Plan, Code und Änderungen noch einmal.</p>
+        <p>Gemessen an der Sitzung, in der die Stories 1.3 bis 3.2 entstanden: Rund 66 Millionen Tokens.</p>
+        <div class="tabelle-rahmen" role="region" aria-label="Verbrauch nach Aktivität" tabindex="0">
+          <table class="tabelle">
+            <thead><tr><th scope="col">Aktivität</th><th scope="col" class="zahl">Tokens</th><th scope="col" class="zahl">Anteil</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Steuerungs-Agenten (6)</th><td class="zahl">23,7 Mio.</td><td class="zahl">36 %</td></tr>
+              <tr><th scope="row">Umsetzung der Stories 2.1 bis 3.2</th><td class="zahl">19,6 Mio.</td><td class="zahl">30 %</td></tr>
+              <tr><th scope="row">Hauptsitzung</th><td class="zahl">14,0 Mio.</td><td class="zahl">21 %</td></tr>
+              <tr><th scope="row">Code-Review der Stories 2.1 bis 3.2</th><td class="zahl">4,6 Mio.</td><td class="zahl">7 %</td></tr>
+              <tr><th scope="row">Planung: E03 und E04 in Stories schneiden</th><td class="zahl">2,5 Mio.</td><td class="zahl">4 %</td></tr>
+              <tr><th scope="row">Story 1.3 (Umsetzung und Review)</th><td class="zahl">1,9 Mio.</td><td class="zahl">3 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Die Anteile sind gerundet. Rund 91 % der Tokens waren erneutes Lesen des bisherigen Kontexts aus dem Zwischenspeicher. Meist war ein Steuerungs-Agent teurer oder fast so teuer wie die Umsetzung selbst.</p>
+
+        <h3>Die wichtigsten Verbesserungen</h3>
+        <ul>
+          <li><strong>Kein Steuerungs-Agent mehr:</strong> Die Hauptsitzung beauftragt direkt einen Umsetzer und danach einen Reviewer.</li>
+          <li><strong>Review behalten:</strong> Es kostet wenig und findet echte Fehler.</li>
+          <li><strong>Kontext klein halten:</strong> Änderungen erst im Überblick ansehen, Dateien gezielt statt ganz lesen, Pläne kurz halten.</li>
+          <li><strong>Neu beginnen:</strong> Eigene Sitzungen für Planung, Bau und Nacharbeiten. Kleine Korrekturen sammeln und als einen Auftrag geben.</li>
+          <li><strong>Tests dosieren:</strong> Beim Bauen nur die betroffenen Tests, vor dem Abschluss einmal alle.</li>
+          <li><strong>Passendes Modell und Werkzeug:</strong> Unteragenten mit dem günstigeren Modell Sonnet, nicht benötigte Plugins abschalten.</li>
+        </ul>
+        <p>Als Ersparnis wurde etwa die Hälfte geschätzt. Das ist eine Schätzung, keine Messung.</p>
+      </section>
+    </main>
+  </body>
+</html>

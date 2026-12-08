@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD: MyCredit V1</title>
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6474; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+    --accent:#0f766e; --accent-soft:#e6f4f2; --warn:#b45309; --warn-soft:#fdf3e7;
+    --neg:#b91c1c; --neg-soft:#fdecec; --meta:#4338ca; --meta-soft:#eef0fd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--accent)}
+  header.hero{background:var(--ink);color:#fff;padding:48px 24px 40px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .hero .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px}
+  .hero h1{font-size:40px;line-height:1.15;margin:14px 0 8px}
+  .hero .lead{font-size:19px;max-width:760px;color:#d7dcea;margin:0}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .hero .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 14px;font-size:14px}
+  .hero .fact b{display:block;font-size:18px}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 24px}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:6px}
+  nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent)}
+  main{padding:8px 24px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin:24px 0;scroll-margin-top:64px}
+  h2{margin:0 0 14px;font-size:24px}
+  h3{margin:20px 0 8px;font-size:17px}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  .note{color:var(--muted);font-size:15px}
+  .law{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;transition:opacity .2s,box-shadow .2s}
+  .card h3{margin-top:0}
+  .card.sec{background:var(--bg)}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tr{transition:opacity .2s,background .2s}
+  .id{font:600 12px ui-monospace,Consolas,monospace;background:var(--accent-soft);color:var(--accent);padding:2px 7px;border-radius:5px;white-space:nowrap;text-decoration:none}
+  .id.okr{background:var(--meta-soft);color:var(--meta)}
+  .id.oq{background:var(--warn-soft);color:var(--warn)}
+  .id.inv{background:var(--neg-soft);color:var(--neg)}
+  .band{font-weight:600;white-space:nowrap}
+  .b1{color:var(--warn)} .b2{color:var(--accent)} .b3{color:var(--meta)}
+  .obj{font-weight:600;margin:22px 0 6px}
+  .scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .box{border-radius:12px;padding:14px 18px}
+  .box h3{margin-top:0}
+  .in{background:var(--accent-soft)} .in li::marker{content:"✓  ";color:var(--accent)}
+  .later{background:var(--meta-soft)} .later li::marker{content:"→  ";color:var(--meta)}
+  .out{background:var(--neg-soft)} .out li::marker{content:"✕  ";color:var(--neg)}
+  .never{background:#f1f1f1} .never li::marker{content:"⛔  "}
+  .inv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .inv:last-child{border-bottom:0}
+  .kw{font-weight:700;color:var(--neg)}
+  .uj{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+  .uj:last-of-type{border-bottom:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .dim{opacity:.28}
+  .hit{box-shadow:0 0 0 2px var(--accent)}
+  tr.hit{background:var(--accent-soft);box-shadow:none}
+  .epic dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 10px;font-size:15px}
+  .epic dt{color:var(--muted)}
+  .epic dd{margin:0}
+  .saved{background:var(--bg);border-radius:8px;padding:10px 14px;font-size:14px}
+  .saved b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+  .saved ul{margin:0}
+  .opt{color:var(--warn);font-weight:600}
+  .first{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:18px}
+  .gate{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;margin-top:8px}
+  .gate b{font-size:18px}
+  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:0 24px 40px}
+  @media (max-width:640px){.hero h1{font-size:30px} section{padding:22px 18px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Initiative PRD · final · 07.12.2026</span>
+    <h1>MyCredit V1</h1>
+    <p class="lead">Online-Ratenkredit einer fiktiven Bank: Klare Fälle entscheidet das System nach festen Regeln, Grenzfälle ein Mensch – und der Kunde versteht in beiden Fällen, warum.</p>
+    <div class="facts">
+      <div class="fact"><b>5 Epics</b>E01–E05</div>
+      <div class="fact"><b>12 Invariants</b>feste Regeln für alle Epics</div>
+      <div class="fact"><b>5 OKRs</b>Startwerte</div>
+      <div class="fact"><b>4 Fragen geklärt</b>je mit Epic</div>
+      <div class="fact"><b>08.12.2026</b>Release auf GitHub</div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Abschnitte">
+  <div class="wrap">
+    <a href="#problem-and-users">Problem und Nutzer</a>
+    <a href="#okrs">OKRs</a>
+    <a href="#scope-and-non-goals">Umfang</a>
+    <a href="#invariants">Invariants</a>
+    <a href="#shared-nouns-and-seams">Begriffe und Schnittstellen</a>
+    <a href="#journeys">Journeys</a>
+    <a href="#capabilities-matrix">Capabilities</a>
+    <a href="#epic-map">Epic map</a>
+    <a href="#deferred-decisions-and-risks">Fragen und Risiken</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="problem-and-users">
+  <h2>Problem und Nutzer</h2>
+  <p class="note">Dieses PRD ist der Vertrag, unter dem die Epics von MyCredit V1 gebaut werden. Es richtet sich an Fachseite, Architektur und den bauenden KI-Agenten. Grundlage: der finale <a href="../brief-mycredit/brief-mycredit.md">Product Brief</a> und die <a href="../research-konsumentenkredite-deutschland/research-konsumentenkredite-deutschland.md">Domänen-Recherche</a>. Die <a href="https://github.com/Harry-Smivvers/MyCredit/tree/main/specs/features">Feature-Dateien</a> beschreiben das Verhalten als Gherkin-Szenarien; sie waren das Ausgangsmaterial der Epics und wurden beim Bau ergänzt.</p>
+  <div class="law">Seit dem <b>20.11.2026</b> darf eine Bank einen Ratenkredit nur vergeben, wenn die Rückzahlung <i>wahrscheinlich</i> ist. Sie muss jede Prüfung dokumentieren (§§ 505a, 505b BGB n. F.). Bei automatisierter Prüfung kann der Kunde das Eingreifen einer Person verlangen (§ 30 Abs. 6 BDSG n. F.).</div>
+  <p>Der bisherige Prozess der fiktiven Bank liefert diese Nachweise nicht. Die Bank baut ihren Online-Ratenkredit deshalb neu: klare Fälle entscheidet das System, Grenzfälle ein Mensch, und der Kunde versteht in beiden Fällen, warum.</p>
+  <div class="cols">
+    <div class="card"><h3>Kunde (Antragsteller)</h3>Volljährig, Wohnsitz in Deutschland, braucht 1.000–50.000 € für einen konkreten Zweck. Will online in wenigen Minuten wissen, ob es klappt, was es kostet und warum.</div>
+    <div class="card"><h3>Sachbearbeiter Kreditprüfung</h3>Bearbeitet Grenzfälle und Überprüfungen auf Kundenwunsch. Will sehen, warum das System nicht selbst entschieden hat, und seine Entscheidung belegen können.</div>
+    <div class="card sec"><h3>Sekundär: Revision und Aufsicht</h3>Prüft im Nachhinein gegen das damals gültige Regelwerk. In V1 ohne eigene Sicht, nur über den Verlauf je Antrag.</div>
+  </div>
+  <p class="note" style="margin-top:14px">Bank, Auskunftei und Konditionen sind fiktiv. Ziele und Erfolgskriterien von MyCredit als Referenzprojekt stehen nur im Brief und sind nicht Teil dieses PRD.</p>
+</section>
+
+<section id="okrs">
+  <h2>OKRs</h2>
+  <p class="note">Die Zahlen sind Startwerte; der Autor schärft sie nach dem ersten Lauf über das Referenzportfolio. Gemessen wird ohne echte Nutzer: über den automatisierten Testlauf zum Release und über ein <b>Referenzportfolio</b>, eine feste Menge synthetischer Anträge mit fachlich erwarteter Entscheidung. OKR-3 setzt bewusst eine Zielquote und ersetzt damit „keine Zielquote“ aus EK-4 des Briefs.</p>
+
+  <div class="obj">O1 — Der Kunde versteht sofort, wie es steht.</div>
+  <div class="tablewrap"><table>
+    <tr><th>ID</th><th>Messgröße</th><th>Passable</th><th>Good</th><th>Excellent</th><th>Messung</th><th>Epics</th></tr>
+    <tr><td><span class="id okr" id="okr-1">OKR-1</span><br><b>Zeit bis Ergebnis</b></td><td>Zeit vom Absenden bis zur Anzeige des Ergebnisses, P95 im Browser</td><td class="band b1">≤ 3 s</td><td class="band b2">≤ 1 s</td><td class="band b3">≤ 0,3 s</td><td>Automatisierter Test, je Release</td><td>E01, E02, E03</td></tr>
+    <tr><td><span class="id okr" id="okr-2">OKR-2</span><br><b>Verständliche Gründe</b></td><td>Lesbarkeit aller Grundtexte (Flesch-Index nach Amstad)</td><td class="band b1">≥ 50</td><td class="band b2">≥ 60</td><td class="band b3">≥ 70</td><td>Skript über alle Grundtexte, je Release</td><td>E03</td></tr>
+  </table></div>
+
+  <div class="obj">O2 — Das System entscheidet klare Fälle allein und richtig.</div>
+  <div class="tablewrap"><table>
+    <tr><th>ID</th><th>Messgröße</th><th>Passable</th><th>Good</th><th>Excellent</th><th>Messung</th><th>Epics</th></tr>
+    <tr><td><span class="id okr" id="okr-3">OKR-3</span><br><b>Dunkelverarbeitung</b></td><td>Anteil Anträge im Referenzportfolio, die ohne Sachbearbeiter entschieden werden</td><td class="band b1">≥ 90 %</td><td class="band b2">≥ 95 %</td><td class="band b3">≥ 99,9 %</td><td>Lauf über Referenzportfolio, je Release</td><td>E02</td></tr>
+    <tr><td><span class="id okr" id="okr-4">OKR-4</span><br><b>Treffergenauigkeit</b></td><td>Anteil Anträge im Referenzportfolio, deren Ergebnis der fachlich erwarteten Entscheidung entspricht</td><td class="band b1">100 %</td><td class="band b2">100 %</td><td class="band b3">100 % plus erklärte Regel je Fall</td><td>Lauf über Referenzportfolio, je Release</td><td>E02</td></tr>
+  </table></div>
+
+  <div class="obj">O3 — Das Angebot rechnet korrekt.</div>
+  <div class="tablewrap"><table>
+    <tr><th>ID</th><th>Messgröße</th><th>Passable</th><th>Good</th><th>Excellent</th><th>Messung</th><th>Epics</th></tr>
+    <tr><td><span class="id okr" id="okr-5">OKR-5</span><br><b>Effektivzins genau</b></td><td>Abweichung des effektiven Jahreszinses von einer Referenzrechnung nach PAngV</td><td class="band b1">≤ 0,05 Prozentpunkte</td><td class="band b2">≤ 0,01 Prozentpunkte</td><td class="band b3">exakt auf zwei Nachkommastellen</td><td>Testfälle gegen Referenzwerte, je Release</td><td>E05</td></tr>
+  </table></div>
+
+  <h3>Gegenmetriken</h3>
+  <ul>
+    <li><a class="id okr" href="#okr-4">OKR-4</a> hält <a class="id okr" href="#okr-3">OKR-3</a> ehrlich: Eine höhere Dunkelverarbeitung zählt nur ohne Fehlentscheidung.</li>
+    <li>Das Entscheidungsprotokoll <a class="id inv" href="#inv-1">INV-1</a> hält <a class="id okr" href="#okr-1">OKR-1</a> ehrlich: Schnelligkeit zählt nur mit vollständigem Protokoll.</li>
+  </ul>
+</section>
+
+<section id="scope-and-non-goals">
+  <h2>Umfang</h2>
+  <div class="scope">
+    <div class="box in">
+      <h3>In V1</h3>
+      <ul>
+        <li><b>Antrag:</b> manuelle Eingabe von Person, Beschäftigung, Einkommen, Ausgaben, bestehenden Krediten und Kreditwunsch; 1.000–50.000 €, 12–84 Monate; Verwendungszweck als feste Liste ohne sensible Kategorien; Einwilligungen zu Datenverarbeitung und Auskunftei-Abfrage.</li>
+        <li><b>Prüfung:</b> KO-Kriterien, simulierte Auskunftei mit vorgegebenem Score, Haushaltsrechnung mit Lebenshaltungspauschale als Parameter, Belastungsquote, Entscheidungstabelle nach dem Maßstab „Rückzahlung wahrscheinlich“.</li>
+        <li><b>Sachbearbeiter-Ansicht:</b> Arbeitsliste, Detailansicht, Entscheidung mit Pflichtbegründung, Rückfrage, Kennzeichnung „Überprüfung auf Kundenwunsch“, Verlauf je Antrag.</li>
+        <li><b>Mitteilung:</b> vorläufige Zusage oder Ablehnung mit verständlichen Gründen, bei Bedarf Verweis auf Schuldnerberatung; Hinweis auf die Rechte nach jeder automatischen Entscheidung; eigener Standpunkt des Kunden.</li>
+        <li><b>Angebot:</b> Sollzins nach Score, effektiver Jahreszins, Monatsrate, Gesamtbetrag, Ratenplan, Hinweis auf das 14-tägige Widerrufsrecht, ohne Gebühren; repräsentatives Beispiel mit Zwei-Drittel-Zins auf der Startseite.</li>
+        <li><b>Vertrag, Legitimation, Auszahlung:</b> nur als Status, ohne eigene Funktion.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box later" style="margin-bottom:16px">
+        <h3>Später – mit Auslöser</h3>
+        <ul>
+          <li><b>Kontoblick mit Datenfilter:</b> wenn V1 trägt und ein Filter für Art.-9-Daten aus Kontoumsätzen spezifiziert ist.</li>
+          <li><b>KI-Komponente</b> (z. B. Gehaltsnachweise auslesen): erst nach Klärung, ob sie ab 02.12.2027 als Hochrisiko-KI gilt.</li>
+          <li><b>Zweites Produkt</b> mit eigenem Regelwerk: wenn der Prozess von V1 produktneutral trägt.</li>
+        </ul>
+      </div>
+      <div class="box out" style="margin-bottom:16px">
+        <h3>Nicht in V1</h3>
+        <ul>
+          <li>KI-Komponenten jeder Art.</li>
+          <li>Echte Auskunftei, eigenes Backend, echte Anmeldung, Zahlungsverkehr, echte Unterschrift, Videoident.</li>
+          <li>Vollständige Europäische Standardinformationen nach gesetzlichem Muster.</li>
+        </ul>
+      </div>
+      <div class="box never">
+        <h3>Nie</h3>
+        <ul>
+          <li>Scoring als Blackbox ohne erklärbare Regeln.</li>
+          <li>Besondere Kategorien nach Art. 9 DSGVO oder Daten aus sozialen Netzwerken im Datenmodell.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px"><b>Nicht in diesem PRD:</b> der Rahmen als Referenzprojekt (Spec-as-Code, Agent, Veröffentlichung). Er bleibt im Brief.</p>
+</section>
+
+<section id="invariants">
+  <h2>Invariants</h2>
+  <p class="note">Jedes Epic erbt diese Regeln. Jede Regel ist ein Ja/Nein-Test.</p>
+  <div class="inv"><span class="id inv" id="inv-1">INV-1</span><div><b>Entscheidungsprotokoll</b><br>MyCredit <span class="kw">muss</span> zu jeder Entscheidung Regelwerk-Version, Eingangswerte, ausgelöste Regeln und Zeitpunkt speichern.</div></div>
+  <div class="inv"><span class="id inv" id="inv-2">INV-2</span><div><b>Protokoll manuell</b><br>MyCredit <span class="kw">muss</span> zu jeder manuellen Entscheidung zusätzlich Begründung und Sachbearbeiter speichern.</div></div>
+  <div class="inv"><span class="id inv" id="inv-3">INV-3</span><div><b>Pflichtbegründung</b><br><span class="kw">FALLS</span> ein Sachbearbeiter ohne Begründung entscheidet, <span class="kw">DANN muss</span> MyCredit das Speichern der Entscheidung verweigern.</div></div>
+  <div class="inv"><span class="id inv" id="inv-4">INV-4</span><div><b>Keine Regel-IDs für Kunden</b><br>MyCredit <span class="kw">muss</span> dem Kunden jeden Grund nur als Grundtext in Alltagssprache zeigen.</div></div>
+  <div class="inv"><span class="id inv" id="inv-5">INV-5</span><div><b>Alle Gründe</b><br><span class="kw">WENN</span> MyCredit einen Antrag ablehnt, <span class="kw">muss</span> MyCredit alle ausgelösten Ablehnungsgründe nennen.</div></div>
+  <div class="inv"><span class="id inv" id="inv-6">INV-6</span><div><b>Rechte-Hinweis</b><br><span class="kw">WENN</span> MyCredit automatisch entschieden hat, <span class="kw">muss</span> MyCredit den Kunden über sein Recht auf Prüfung durch eine Person informieren.</div></div>
+  <div class="inv"><span class="id inv" id="inv-7">INV-7</span><div><b>Überprüfung in der Arbeitsliste</b><br><span class="kw">WENN</span> ein Kunde eine Überprüfung beantragt, <span class="kw">muss</span> MyCredit den Antrag als „Überprüfung auf Kundenwunsch“ in die Arbeitsliste stellen.</div></div>
+  <div class="inv"><span class="id inv" id="inv-8">INV-8</span><div><b>Keine unzulässigen Daten</b><br>Das Datenmodell von MyCredit <span class="kw">muss</span> frei von Daten nach Art. 9 DSGVO und von Daten aus sozialen Netzwerken sein.</div></div>
+  <div class="inv"><span class="id inv" id="inv-9">INV-9</span><div><b>Score-Kriterien</b><br>Die simulierte Auskunftei <span class="kw">muss</span> den Score ohne Alter, Geschlecht, Name, Anschrift und Kontoumsätze bilden. Das Mindestalter bleibt ein reines KO-Kriterium.</div></div>
+  <div class="inv"><span class="id inv" id="inv-10">INV-10</span><div><b>Ablehnung ohne Ausnahme</b><br><span class="kw">FALLS</span> die Prüfung die Rückzahlung als nicht wahrscheinlich bewertet, <span class="kw">DANN muss</span> MyCredit den Antrag ablehnen.</div></div>
+  <div class="inv"><span class="id inv" id="inv-11">INV-11</span><div><b>Vorläufige Zusage</b><br>MyCredit <span class="kw">muss</span> jede Zusage als „vorläufige Zusage“ bezeichnen.</div></div>
+  <div class="inv"><span class="id inv" id="inv-12">INV-12</span><div><b>Ohne KI</b><br>MyCredit <span class="kw">muss</span> jede automatische Entscheidung nur nach festen, versionierten Regeln treffen.</div></div>
+</section>
+
+<section id="shared-nouns-and-seams">
+  <h2>Gemeinsame Begriffe und Schnittstellen</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Begriff</th><th>Was es ist</th><th>Wichtige Zustände</th><th>Epics</th><th>Datenhaltung</th></tr>
+    <tr data-e="E01 E02 E03 E04 E05"><td><b>Antrag</b></td><td>Kreditwunsch mit Angaben des Kunden und Einwilligungen</td><td>siehe Zustandsbild</td><td>E01–E05</td><td>localStorage</td></tr>
+    <tr data-e="E01 E02 E05"><td><b>Kreditwunsch</b></td><td>Betrag, Laufzeit, Verwendungszweck</td><td>–</td><td>E01, E02, E05</td><td>im Antrag</td></tr>
+    <tr data-e="E02 E04 E05"><td><b>Auskunft</b></td><td>Score und Merkmale der simulierten Auskunftei</td><td>angefragt, nicht angefragt (ohne Einwilligung)</td><td>E02, E04, E05</td><td>simulierte Auskunftei</td></tr>
+    <tr data-e="E02 E04"><td><b>Haushaltsrechnung</b></td><td>frei verfügbarer Betrag und Belastungsquote</td><td>–</td><td>E02, E04</td><td>in der Entscheidung</td></tr>
+    <tr data-e="E02 E03 E04 E05"><td><b>Regelwerk</b></td><td>versionierte Regeln mit ID, Grundtext und Parametern (Pauschalen, Schwellen, Zinsstaffel)</td><td>je Version unveränderlich</td><td>E02, E03, E04, E05</td><td>Spec-Dateien im Repo</td></tr>
+    <tr data-e="E02 E03 E04"><td><b>Regel</b></td><td>ein Prüfschritt mit ID und Grundtext für den Kunden</td><td>ausgelöst, nicht ausgelöst</td><td>E02, E03, E04</td><td>im Regelwerk</td></tr>
+    <tr data-e="E02 E03 E04"><td><b>Entscheidung</b></td><td>Ergebnis einer Prüfung, automatisch oder manuell, mit Protokoll nach INV-1 und INV-2</td><td>ZUGESAGT, MANUELLE_PRUEFUNG, ABGELEHNT</td><td>E02, E03, E04</td><td>localStorage</td></tr>
+    <tr data-e="E03 E04"><td><b>Mitteilung</b></td><td>Ergebnis für den Kunden mit Gründen und Rechte-Hinweis</td><td>–</td><td>E03, E04</td><td>beim Anzeigen berechnet</td></tr>
+    <tr data-e="E03 E04"><td><b>Überprüfungsantrag</b></td><td>Verlangen des Kunden nach Prüfung durch eine Person, mit seinem Standpunkt</td><td>–</td><td>E03, E04</td><td>im Verlauf</td></tr>
+    <tr data-e="E03 E04"><td><b>Rückfrage</b></td><td>Frage des Sachbearbeiters und Antwort des Kunden</td><td>offen, beantwortet</td><td>E03, E04</td><td>im Verlauf</td></tr>
+    <tr data-e="E03 E05"><td><b>Angebot</b></td><td>Sollzins, effektiver Jahreszins, Rate, Gesamtbetrag, Ratenplan, Widerrufshinweis</td><td>–</td><td>E03, E05</td><td>beim Anzeigen berechnet</td></tr>
+    <tr data-e="E02 E04"><td><b>Verlauf</b></td><td>alle Schritte und Entscheidungen eines Antrags mit Zeitpunkt</td><td>nur anhängen</td><td>E02, E04</td><td>localStorage</td></tr>
+    <tr data-e="E03 E04"><td><b>Rolle</b></td><td>Kunde, Sachbearbeiter oder Fach-Admin (nur Demo-Einstellungen), per Umschalter ohne echte Anmeldung</td><td>–</td><td>E03, E04</td><td>localStorage</td></tr>
+  </table></div>
+
+  <h3>Zustände des Antrags</h3>
+  <svg viewBox="0 0 1000 310" width="100%" role="img" aria-label="Zustände des Antrags: ERFASST, Prüfung durch E02 führt zu ZUGESAGT, MANUELLE_PRUEFUNG oder ABGELEHNT; Überprüfung führt von ABGELEHNT zu MANUELLE_PRUEFUNG; Rückfrage führt zu RUECKFRAGE und zurück; ZUGESAGT führt zum Angebot; Vertrag, Legitimation und Auszahlung nur als Anzeige, nicht als Status">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6474"/></marker>
+    </defs>
+    <g fill="none" stroke="#5b6474" stroke-width="1.6" marker-end="url(#ah)">
+      <path d="M160,162 H208"/>
+      <path d="M260,112 V56 H398"/>
+      <path d="M310,162 H398"/>
+      <path d="M260,212 V268 H398"/>
+      <path d="M455,242 V190"/>
+      <path d="M515,190 V240"/>
+      <path d="M485,136 V84"/>
+      <path d="M570,152 H658"/>
+      <path d="M660,174 H572"/>
+      <path d="M570,56 H658"/>
+      <path d="M810,56 H848" stroke-dasharray="4 4"/>
+    </g>
+    <g font-size="12" fill="#5b6474">
+      <text x="268" y="82">klar positiv</text>
+      <text x="318" y="153">Grenzfall</text>
+      <text x="268" y="250">klar negativ</text>
+      <text x="447" y="222" text-anchor="end">Überprüfung beantragt (E03)</text>
+      <text x="523" y="222">Sachbearbeiter (E04)</text>
+      <text x="493" y="114">E04</text>
+      <text x="578" y="145">Rückfrage</text>
+      <text x="578" y="206">Kunde antwortet (E03)</text>
+    </g>
+    <g font-size="14" text-anchor="middle">
+      <rect x="20" y="136" width="140" height="52" rx="10" fill="#e6f4f2" stroke="#0f766e"/>
+      <text x="90" y="159" font-weight="600">ERFASST</text><text x="90" y="177" font-size="12" fill="#5b6474">E01</text>
+      <polygon points="210,162 260,112 310,162 260,212" fill="#fff" stroke="#14213d"/>
+      <text x="260" y="159" font-weight="600">Prüfung</text><text x="260" y="176" font-size="12" fill="#5b6474">E02</text>
+      <rect x="400" y="30" width="170" height="52" rx="10" fill="#e6f4f2" stroke="#0f766e"/>
+      <text x="485" y="53" font-weight="600">ZUGESAGT</text><text x="485" y="71" font-size="12" fill="#5b6474">vorläufige Zusage</text>
+      <rect x="400" y="136" width="170" height="52" rx="10" fill="#fdf3e7" stroke="#b45309"/>
+      <text x="485" y="159" font-weight="600" font-size="13">MANUELLE_PRUEFUNG</text><text x="485" y="177" font-size="12" fill="#5b6474">Arbeitsliste</text>
+      <rect x="400" y="242" width="170" height="52" rx="10" fill="#fdecec" stroke="#b91c1c"/>
+      <text x="485" y="265" font-weight="600">ABGELEHNT</text><text x="485" y="283" font-size="12" fill="#5b6474">mit allen Gründen</text>
+      <rect x="660" y="136" width="150" height="52" rx="10" fill="#fdf3e7" stroke="#b45309"/>
+      <text x="735" y="159" font-weight="600">RUECKFRAGE</text><text x="735" y="177" font-size="12" fill="#5b6474">E04</text>
+      <rect x="660" y="30" width="150" height="52" rx="10" fill="#eef0fd" stroke="#4338ca"/>
+      <text x="735" y="53" font-weight="600">Angebot</text><text x="735" y="71" font-size="12" fill="#5b6474">E05</text>
+      <rect x="850" y="30" width="140" height="52" rx="10" fill="#fff" stroke="#5b6474" stroke-dasharray="4 4"/>
+      <text x="920" y="50" font-size="12">Vertrag · Legitimation</text><text x="920" y="68" font-size="12">· Auszahlung (Anzeige)</text>
+    </g>
+  </svg>
+  <p>Vertrag, Legitimation und Auszahlung sind keine gespeicherten Status; das Angebot zeigt sie nur als „Noch offen“.</p>
+
+  <h3>Datenhaltung und Schnittstellen</h3>
+  <p>Alle Daten liegen im <b>localStorage</b> des Browsers. Es gibt kein Backend.</p>
+  <div class="tablewrap"><table>
+    <tr><th>System</th><th>Was übergeben wird</th><th>Eigentümer der Gegenseite</th></tr>
+    <tr><td>Simulierte Auskunftei</td><td>Abfrage mit Einwilligung → Score und Merkmale</td><td>E02 (fiktiv, Teil der App)</td></tr>
+    <tr><td>Regelwerk-Dateien (Spec-as-Code)</td><td>Regeln, Parameter, Grundtexte → Prüfung und Mitteilung</td><td>Autor</td></tr>
+    <tr><td>Hosting (GitHub Pages)</td><td>statische App</td><td>Autor</td></tr>
+  </table></div>
+</section>
+
+<section id="journeys">
+  <h2>Journeys</h2>
+  <div class="uj" data-e="E01 E02 E03 E05"><span class="id">UJ-1</span><div><b>Klarer Fall</b><br>Ein Kunde erfasst seinen Antrag (E01). Das System prüft automatisch und sagt vorläufig zu (E02). Der Kunde sieht das Ergebnis und den Hinweis auf seine Rechte (E03) und erhält das Angebot (E05).</div></div>
+  <div class="uj" data-e="E01 E02 E03 E04 E05"><span class="id">UJ-2</span><div><b>Ablehnung mit Überprüfung</b><br>Ein Kunde erfasst seinen Antrag (E01). Das System lehnt ab (E02). Der Kunde sieht die Gründe und seine Rechte, gibt seinen Standpunkt an und beantragt die Überprüfung (E03). Ein Sachbearbeiter entscheidet mit Begründung (E04). Der Kunde erhält Ablehnung oder Angebot (E03, E05).</div></div>
+  <div class="uj" data-e="E02 E03 E04 E05"><span class="id">UJ-3</span><div><b>Grenzfall mit Rückfrage</b><br>Das System stuft einen Antrag als Grenzfall ein (E02). Der Sachbearbeiter stellt eine Rückfrage (E04). Der Kunde antwortet (E03). Der Sachbearbeiter entscheidet mit Begründung (E04). Der Kunde erhält Ablehnung oder Angebot (E03, E05).</div></div>
+  <div class="uj" data-e="E02 E04"><span class="id">UJ-4</span><div><b>Nachprüfung</b><br>Die Revision öffnet den Verlauf eines Antrags und prüft jede Entscheidung gegen die damals gültige Regelwerk-Version (E02, E04).</div></div>
+</section>
+
+<section id="capabilities-matrix">
+  <h2>Capabilities</h2>
+  <div class="tablewrap"><table>
+    <tr><th>ID</th><th>Capability</th><th>Epics</th><th>OKRs</th></tr>
+    <tr data-e="E01"><td><span class="id">CAP-1</span></td><td>Antragserfassung mit Prüfung der Eingaben</td><td>E01</td><td>OKR-1</td></tr>
+    <tr data-e="E02"><td><span class="id">CAP-2</span></td><td>Regelbasierte Kreditentscheidung</td><td>E02</td><td>OKR-1, OKR-3, OKR-4</td></tr>
+    <tr data-e="E02 E04"><td><span class="id">CAP-3</span></td><td>Entscheidungsprotokoll und Verlauf</td><td>E02, E04</td><td>– (INV-1, INV-2)</td></tr>
+    <tr data-e="E03"><td><span class="id">CAP-4</span></td><td>Kundenmitteilung und Kundenrechte</td><td>E03</td><td>OKR-1, OKR-2</td></tr>
+    <tr data-e="E04"><td><span class="id">CAP-5</span></td><td>Manuelle Prüfung</td><td>E04</td><td>– (INV-2, INV-3, INV-7)</td></tr>
+    <tr data-e="E05"><td><span class="id">CAP-6</span></td><td>Konditionen und Angebot</td><td>E05</td><td>OKR-5</td></tr>
+  </table></div>
+</section>
+
+<section id="epic-map">
+  <h2>Epic map</h2>
+  <p class="note">Ein Epic wählen, um zu sehen, welche Journeys, Begriffe und Capabilities es berührt.</p>
+  <div class="chips" role="group" aria-label="Epic hervorheben">
+    <button class="chip" data-pick="" aria-pressed="true">Alle</button>
+    <button class="chip" data-pick="E01" aria-pressed="false">E01 Antrag</button>
+    <button class="chip" data-pick="E02" aria-pressed="false">E02 Prüfung</button>
+    <button class="chip" data-pick="E03" aria-pressed="false">E03 Mitteilung</button>
+    <button class="chip" data-pick="E04" aria-pressed="false">E04 Sachbearbeiter</button>
+    <button class="chip" data-pick="E05" aria-pressed="false">E05 Angebot</button>
+  </div>
+  <div class="cols">
+    <div class="card epic" data-e="E01">
+      <h3>E01 · Antrag erfassen</h3>
+      <dl><dt>Capabilities</dt><dd>CAP-1</dd><dt>Liefert</dt><dd>Der Kunde erfasst Kreditwunsch, Verhältnisse und Einwilligungen und erhält eine Antragsnummer.</dd><dt>Fertig, wenn</dt><dd>Ein vollständiger Antrag hat den Status ERFASST; ein unvollständiger wird mit Hinweis am Feld abgewiesen.</dd><dt>OKRs</dt><dd>OKR-1</dd><dt>Braucht</dt><dd>nichts</dd></dl>
+      <div class="saved"><b>Saved for this epic</b><ul>
+        <li>Startmaterial: <code>01-antrag-erfassen.feature</code></li>
+        <li>Anträge, Entscheidungen und Protokolle liegen im localStorage; Umschalter zwischen den Rollen Antragsteller und Sachbearbeiter.</li>
+        <li>Zugriff auf localStorage hinter einer Speicher-Schnittstelle kapseln; gespeicherte Daten mit Schema-Version.</li>
+        <li>Schaltfläche „Demo zurücksetzen“: löscht nach Rückfrage alle Daten. Es gibt keine Beispielanträge; die Demo beginnt leer.</li>
+        <li>Vor E04 zeigt die Sicht Sachbearbeiter alle Anträge als Tabelle nur zum Lesen.</li>
+      </ul></div>
+    </div>
+    <div class="card epic" data-e="E02">
+      <h3>E02 · Regelbasierte Prüfung</h3>
+      <dl><dt>Capabilities</dt><dd>CAP-2, CAP-3</dd><dt>Liefert</dt><dd>KO-Kriterien, simulierte Auskunftei, Haushaltsrechnung, Belastungsquote, Entscheidungstabelle und Protokoll je Entscheidung.</dd><dt>Fertig, wenn</dt><dd>Jeder Antrag im Referenzportfolio erhält die fachlich erwartete Entscheidung mit vollständigem Protokoll.</dd><dt>OKRs</dt><dd>OKR-1, OKR-3, OKR-4</dd><dt>Braucht</dt><dd>Antrag aus E01; parallel zu E01 baubar</dd></dl>
+      <div class="saved"><b>Saved for this epic</b><ul>
+        <li>Startmaterial: <code>02-ko-kriterien</code>, <code>03-haushaltsrechnung</code>, <code>04-entscheidung</code></li>
+        <li>FA-2: <code>04-entscheidung.feature</code> um den effektiven Jahreszins ergänzen (gemeinsam mit E05).</li>
+      </ul></div>
+    </div>
+    <div class="card epic" data-e="E03">
+      <h3>E03 · Mitteilung und Kundenrechte</h3>
+      <dl><dt>Capabilities</dt><dd>CAP-4</dd><dt>Liefert</dt><dd>Ergebnis mit verständlichen Gründen, Rechte-Hinweis, Standpunkt des Kunden, „Überprüfung beantragen“, Antwort auf Rückfragen.</dd><dt>Fertig, wenn</dt><dd>Nach jeder automatischen Entscheidung sieht der Kunde Ergebnis, Gründe ohne Regel-IDs und seine Rechte.</dd><dt>OKRs</dt><dd>OKR-1, OKR-2</dd><dt>Braucht</dt><dd>Entscheidung aus E02</dd></dl>
+      <div class="saved"><b>Saved for this epic</b><ul>
+        <li>Startmaterial: <code>06-mitteilung.feature</code></li>
+        <li>FA-1: Rechte-Hinweis nach jeder automatischen Entscheidung, auch bei Zusage.</li>
+        <li>FA-2: effektiven Jahreszins in der Zusage-Mitteilung zeigen.</li>
+        <li>Bei Ablehnung: bei Bedarf Verweis auf Schuldnerberatung.</li>
+        <li>Bei Ablehnung wegen der Auskunft: Auskunftei und berücksichtigte Datenkategorien nennen (§ 30 Abs. 7 BDSG n. F.).</li>
+      </ul></div>
+    </div>
+    <div class="card epic" data-e="E04">
+      <h3>E04 · Sachbearbeiter-Arbeitsplatz</h3>
+      <dl><dt>Capabilities</dt><dd>CAP-3, CAP-5</dd><dt>Liefert</dt><dd>Arbeitsliste, Detailansicht mit Kennzahlen und Regeln, Entscheidung mit Pflichtbegründung, Rückfrage, Verlauf je Antrag.</dd><dt>Fertig, wenn</dt><dd>Ein Grenzfall und eine Überprüfung auf Kundenwunsch lassen sich mit Begründung entscheiden, und der Verlauf zeigt beide Entscheidungen.</dd><dt>OKRs</dt><dd>keines direkt; trägt INV-2, INV-3, INV-7</dd><dt>Braucht</dt><dd>Entscheidung aus E02, Überprüfungsantrag aus E03</dd></dl>
+      <div class="saved"><b>Saved for this epic</b><ul>
+        <li>Startmaterial: <code>05-sachbearbeiter.feature</code></li>
+        <li>Die Rückfrage war für das Release am 08.12.2026 optional und ist gebaut.</li>
+      </ul></div>
+    </div>
+    <div class="card epic" data-e="E05">
+      <h3>E05 · Angebot</h3>
+      <dl><dt>Capabilities</dt><dd>CAP-6</dd><dt>Liefert</dt><dd>Sollzins nach Score, effektiver Jahreszins, Monatsrate, Gesamtbetrag, Ratenplan, Widerrufshinweis, repräsentatives Beispiel auf der Startseite; Vertrag, Legitimation und Auszahlung als Status.</dd><dt>Fertig, wenn</dt><dd>Eine vorläufige Zusage zeigt ein vollständiges Angebot, dessen Werte zur Referenzrechnung passen.</dd><dt>OKRs</dt><dd>OKR-5</dd><dt>Braucht</dt><dd>Zusage und Score aus E02</dd></dl>
+      <div class="saved"><b>Saved for this epic</b><ul>
+        <li>FA-2: effektiver Jahreszins im Angebot.</li>
+        <li>Der Ratenplan war für das Release am 08.12.2026 optional und ist gebaut.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="first"><b>Erstes Epic:</b> E01 und E02 gleichzeitig, weil alle anderen Epics auf Antrag und Entscheidung aufbauen.</div>
+</section>
+
+<section id="deferred-decisions-and-risks">
+  <h2>Entscheidungen und Risiken</h2>
+  <p>OQ-1 bis OQ-4 sind geklärt (Stand 08.12.2026).</p>
+  <div class="tablewrap"><table>
+    <tr><th>ID</th><th>Frage</th><th>Epic</th><th>Ergebnis</th></tr>
+    <tr data-e="E05"><td><span class="id oq">OQ-1</span><br><b>Feldliste ESI</b></td><td>Feldliste der Europäischen Standardinformationen nach aktueller Fassung (Art. 247 EGBGB)</td><td>E05</td><td><b>Geklärt:</b> Keine vollständigen Europäischen Standardinformationen; das Angebot zeigt die Konditionen und den Widerrufshinweis.</td></tr>
+    <tr data-e="E05"><td><span class="id oq">OQ-2</span><br><b>Effektivzins-Methode</b></td><td>Genaue Berechnung des effektiven Jahreszinses nach PAngV, ohne Gebühren</td><td>E05</td><td><b>Geklärt:</b> Zinseszins-Gleichung der PAngV aus Kreditbetrag und gleichen Monatsraten, erste Rate nach einem Monat, zwei Nachkommastellen.</td></tr>
+    <tr data-e="E02"><td><span class="id oq">OQ-3</span><br><b>Schwellen und Merkmale</b></td><td>Score-Schwellen, Probezeit, Liste harter und weicher Negativmerkmale für die fiktive Bank</td><td>E02</td><td><b>Geklärt:</b> Die Werte aus den Feature-Dateien 02 bis 04 gelten als Regelwerk Version 1, ohne Probezeit-Regel.</td></tr>
+    <tr data-e="E02"><td><span class="id oq">OQ-4</span><br><b>Referenzportfolio</b></td><td>Zusammensetzung des Referenzportfolios; sie bestimmt, ob OKR-3 erreichbar ist</td><td>E02</td><td><b>Geklärt:</b> 50 erfundene Anträge: 26 Zusagen, 20 Ablehnungen, 4 in manueller Prüfung; jede Regel mindestens einmal. Die Mischung ist gesetzt, OKR-3 ist deshalb keine Prognose.</td></tr>
+  </table></div>
+  <h3>Risiken</h3>
+  <ul>
+    <li><b>Termin (erledigt):</b> Alle fünf Epics sind gebaut, auch die optionale Rückfrage und der Ratenplan.</li>
+    <li><b>Rechtsstand:</b> Der Wortlaut der neuen §§ 505a/505b BGB und des BDSG wurde nicht im Bundesgesetzblatt selbst gelesen. Gegenmaßnahme: Bank ist fiktiv; vor jeder Nutzung erneut prüfen.</li>
+    <li><b>Auslegung § 30 Abs. 6 BDSG:</b> Annahme, dass die regelbasierte Prüfung als automatisierte Verarbeitung gilt. Gegenmaßnahme: <a class="id inv" href="#inv-6">INV-6</a> behandelt jede automatische Entscheidung so.</li>
+  </ul>
+  <div class="gate"><span>Gate · Release auf GitHub · verantwortlich: Autor</span><b>08.12.2026</b></div>
+</section>
+
+</main>
+<footer>Fiktive Bank, Beispielwerte, keine Rechtsberatung. Kanonische Fassung: <a href="prd-mycredit.md">prd-mycredit.md</a></footer>
+
+<script>
+  const links=[...document.querySelectorAll('nav a')];
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+  const chips=[...document.querySelectorAll('.chip')];
+  const tagged=[...document.querySelectorAll('[data-e]')];
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    const e=c.dataset.pick;
+    chips.forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
+    tagged.forEach(el=>{
+      const has=el.dataset.e.split(' ').includes(e);
+      el.classList.toggle('dim',!!e && !has);
+      el.classList.toggle('hit',!!e && has);
+    });
+  }));
+</script>
+</body>
+</html>

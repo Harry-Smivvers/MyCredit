@@ -1,0 +1,29 @@
+# Stories von E04: Sachbearbeiter-Arbeitsplatz. Tabellenreihenfolge = Bau-Reihenfolge.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Sachbearbeiter entscheidet Grenzfälle und Überprüfungen mit Begründung"
+description = "Aus der Arbeitsliste entscheidet der Sachbearbeiter Grenzfälle und Überprüfungen mit Pflichtbegründung; Kunde und Verlauf zeigen das Ergebnis."
+verify = "Im lokalen Build entscheidet der Sachbearbeiter einen Grenzfall und eine Überprüfung mit Begründung; eine Entscheidung ohne Begründung wird abgewiesen, der Verlauf zeigt automatische und manuelle Entscheidung, und der Kunde sieht die neue Mitteilung. 05-sachbearbeiter.feature ist außer den Rückfrage-Szenarien grün."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-11", "E04-REQ-12", "E04-REQ-13", "E04-REQ-14", "E04-REQ-15", "E04-REQ-16", "E04-REQ-17", "E04-REQ-18", "E04-REQ-19", "E04-REQ-20", "E04-REQ-21", "E04-REQ-22", "E04-REQ-23", "E04-REQ-24"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-7", "INV-10", "INV-11"]
+context = ["MyCredit/specs/features/05-sachbearbeiter.feature", "MyCredit/specs/features/06-mitteilung.feature", "MyCredit/specs/features/07-demo-rollen-und-zuruecksetzen.feature", "MyCredit/docs/initiative-mycredit-v1/invarianten-szenarien.md"]
+after = ["2.3", "3.2", "3.3"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Optional: Sachbearbeiter stellt eine Rückfrage und der Kunde antwortet"
+description = "Der Sachbearbeiter stellt eine Rückfrage, der Kunde antwortet, und der Antrag kehrt mit der Antwort in die Arbeitsliste zurück."
+verify = "Im lokalen Build stellt der Sachbearbeiter eine Rückfrage, der Kunde antwortet, der Antrag steht mit Antwort wieder in der Arbeitsliste und lässt sich entscheiden; alle Szenarien aus 05-sachbearbeiter.feature und „Hinweis auf Rückfrage“ aus 06-mitteilung.feature sind grün."
+covers = ["E04-REQ-25", "E04-REQ-26", "E04-REQ-27", "E04-REQ-28", "E04-REQ-29", "E04-REQ-30", "E04-REQ-31", "E04-REQ-32", "E04-REQ-33"]
+invariants = ["INV-7"]
+context = ["MyCredit/specs/features/05-sachbearbeiter.feature", "MyCredit/specs/features/06-mitteilung.feature"]
+after = [1, "3.1"]
+hitl = false
+risk = "medium"
+refine = true

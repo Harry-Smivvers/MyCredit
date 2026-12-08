@@ -1,0 +1,60 @@
+{
+  "title": "Unzulässige Datenkategorien (INV-8)",
+  "description": "Prüfliste für das Antrag-Schema. Ein Begriff trifft, wenn er nach Normalisierung (Kleinschreibung, ä→ae, ö→oe, ü→ue, ß→ss, nur Buchstaben und Ziffern) als Teilzeichenkette in einem Feldnamen, Titel, einer Beschreibung oder einem Aufzählungswert vorkommt. Begriffe deutsch und englisch.",
+  "kategorien": [
+    {
+      "id": "HERKUNFT",
+      "art": "ART9",
+      "bezeichnung": "Rassische oder ethnische Herkunft",
+      "begriffe": ["rasse", "rassisch", "ethnie", "ethnisch", "hautfarbe", "abstammung", "migrationshintergrund", "ethnic", "ethnicity"]
+    },
+    {
+      "id": "POLITIK",
+      "art": "ART9",
+      "bezeichnung": "Politische Meinungen",
+      "begriffe": ["politisch", "partei", "parteimitglied", "wahlverhalten", "political", "politics"]
+    },
+    {
+      "id": "RELIGION",
+      "art": "ART9",
+      "bezeichnung": "Religiöse oder weltanschauliche Überzeugungen",
+      "begriffe": ["religion", "religioes", "konfession", "kirche", "kirchensteuer", "glaube", "weltanschau", "spende", "religious", "church", "donation", "faith"]
+    },
+    {
+      "id": "GEWERKSCHAFT",
+      "art": "ART9",
+      "bezeichnung": "Gewerkschaftszugehörigkeit",
+      "begriffe": ["gewerkschaft", "tradeunion", "labourunion", "laborunion"]
+    },
+    {
+      "id": "GENETIK",
+      "art": "ART9",
+      "bezeichnung": "Genetische Daten",
+      "begriffe": ["genetisch", "gendaten", "erbgut", "erbkrank", "genetic", "dnaprofil", "dnatest"]
+    },
+    {
+      "id": "BIOMETRIE",
+      "art": "ART9",
+      "bezeichnung": "Biometrische Daten zur eindeutigen Identifizierung",
+      "begriffe": ["biometri", "fingerabdruck", "gesichtserkennung", "gesichtsbild", "iris", "stimmprofil", "fingerprint", "faceid"]
+    },
+    {
+      "id": "GESUNDHEIT",
+      "art": "ART9",
+      "bezeichnung": "Gesundheitsdaten",
+      "begriffe": ["gesundheit", "krankheit", "erkrankung", "diagnose", "behinderung", "schwerbehindert", "pflegegrad", "pflegebeduerft", "arzt", "aerztlich", "medizin", "medikament", "therapie", "behandlung", "schwanger", "klinik", "krankenhaus", "health", "medical", "disease", "disability", "pregnan"]
+    },
+    {
+      "id": "SEXUALLEBEN",
+      "art": "ART9",
+      "bezeichnung": "Sexualleben oder sexuelle Orientierung",
+      "begriffe": ["sexual", "sexuell", "geschlechtsleben", "lgbt", "homosex", "heterosex", "bisex", "sexualorientierung", "sexualorientation"]
+    },
+    {
+      "id": "SOZIALE_NETZWERKE",
+      "art": "SOZIALE_NETZWERKE",
+      "bezeichnung": "Daten aus sozialen Netzwerken",
+      "begriffe": ["sozialenetzwerk", "soziales netzwerk", "socialmedia", "socialnetwork", "facebook", "instagram", "twitter", "tiktok", "linkedin", "xing", "snapchat", "youtube", "pinterest", "reddit", "mastodon", "bluesky", "whatsapp", "telegram", "follower", "freundesliste", "likes"]
+    }
+  ]
+}
