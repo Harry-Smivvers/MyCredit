@@ -96,9 +96,9 @@ describe('Nur die Speicher-Schnittstelle kennt localStorage (E01-REQ-13)', () =>
     });
   }
 
-  it('kein anderer Quelltext unter src/ und index.html erwähnt localStorage', () => {
+  it('kein anderer Quelltext unter src/ und index-dev.html erwähnt localStorage', () => {
     const wurzel = join(import.meta.dirname, '..');
-    const dateien = [...dateienUnter(join(wurzel, 'src')), join(wurzel, 'index.html')];
+    const dateien = [...dateienUnter(join(wurzel, 'src')), join(wurzel, 'index-dev.html')];
     const verstoesse = dateien
       .filter((datei) => readFileSync(datei, 'utf8').includes('localStorage'))
       .map((datei) => relative(wurzel, datei).replaceAll('\\', '/'))

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Matrix-Fälle E01-S3: Rollen-Umschalter (E01-REQ-15) und Zurücksetzen (E01-REQ-16).
 import { beforeEach, describe, expect, it } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { einreichen, leseAntraege } from '../src/antrag/formular';
 import type { AntragDaten } from '../src/antrag/pruefe-eingaben';
 import { SAMMLUNG_ROLLE, starteApp } from '../src/demo/app';

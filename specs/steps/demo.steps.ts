@@ -1,7 +1,7 @@
 // Schritte zu specs/features/07-demo-rollen-und-zuruecksetzen.feature (E01-S3), zum Absenden
 // (E02-REQ-01) und zum Regelwerk zur Laufzeit (E02-REQ-29 bis -32) in
 // specs/features/04-entscheidung.feature.
-// Sie bedienen die ganze App (`starteApp`) mit dem Body aus index.html in happy-dom.
+// Sie bedienen die ganze App (`starteApp`) mit dem Body aus index-dev.html in happy-dom.
 // „Neu laden“ heißt: neues Fenster, App neu gestartet über demselben Storage.
 // Das Fenster schließt der After-Hook in antrag-erfassen.steps.ts.
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ import type { MyCreditWelt } from './welt';
 /** Uhr der Demo für Einreichen und Entscheidung. */
 export const UHR = new Date('2026-12-07T10:15:00+01:00');
 
-const indexHtml = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+const indexHtml = readFileSync(new URL('../../index-dev.html', import.meta.url), 'utf8');
 const body = /<body>([\s\S]*)<\/body>/.exec(indexHtml)?.[1]?.replace(/<script[\s\S]*?<\/script>/g, '');
 
 /** Gültige Angaben eines fiktiven Kunden. */
@@ -43,7 +43,7 @@ export const ANGABEN: Record<string, string> = {
 };
 
 export async function ladeSeite(welt: MyCreditWelt): Promise<void> {
-  assert.ok(body, 'index.html hat keinen Body');
+  assert.ok(body, 'index-dev.html hat keinen Body');
   assert.ok(welt.storage);
   await welt.fenster?.happyDOM.close();
   welt.fenster = new Window({ url: 'http://localhost/' });

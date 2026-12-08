@@ -2,7 +2,7 @@
 // Matrix-Fälle E03-S1 und -S2: Mitteilung, Antragsliste, Wiederöffnen und Konditionen
 // (E03-REQ-01 bis -10 und -14 bis -19; INV-4, INV-5, INV-6, INV-11).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { SAMMLUNG_ANTRAEGE, leseAntraege } from '../src/antrag/formular';
 import { speichereWahl } from '../src/auskunftei/auskunftei';
 import { starteApp } from '../src/demo/app';

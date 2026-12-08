@@ -1,4 +1,4 @@
-/* Anleitung (anleitung.html): dieselbe Schrift und dasselbe Grund-CSS wie die App, dazu wenige
+/* Anleitung (anleitung-dev.html): dieselbe Schrift und dasselbe Grund-CSS wie die App, dazu wenige
    Zusätze. Ohne Skript, damit die Seite auch als Einzeldatei läuft. */
 @import '@fontsource/open-sans/400.css';
 @import '@fontsource/open-sans/600.css';

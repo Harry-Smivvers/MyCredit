@@ -10,4 +10,3 @@ playwright-report/
 # Bleiben nur lokal
 docs/**/annahmen.md
 .memlog.md
-veroeffentlichung/

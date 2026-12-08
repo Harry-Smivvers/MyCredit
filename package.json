@@ -9,8 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && tsx scripts/kopiere-dokumente.ts",
-    "preview": "vite preview",
+    "build": "tsc --noEmit && vite build && tsx scripts/baue-seiten.ts",
+    "preview": "vite preview --outDir .",
+    "release": "npm run typecheck && npm test && npm run portfolio && npm run lesbarkeit && npm run test:release",
     "test": "npm run test:unit && npm run test:gherkin",
     "test:unit": "vitest run",
     "test:gherkin": "tsx scripts/gherkin-lauf.ts",

@@ -2,8 +2,8 @@
 // Demo-Profilen passen und dass App und Anleitung aufeinander verweisen.
 import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
-import anleitung from '../anleitung.html?raw';
-import app from '../index.html?raw';
+import anleitung from '../anleitung-dev.html?raw';
+import app from '../index-dev.html?raw';
 import auskunft from '../specs/auskunftei/demo-profile.json';
 import regelwerk from '../specs/regelwerk/regelwerk-v1.json';
 

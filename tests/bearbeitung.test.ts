@@ -2,7 +2,7 @@
 // Matrix-Fälle E04: manuelle Entscheidung, Rückfrage und Antwort (E04-REQ-01 bis -33; INV-1, INV-2,
 // INV-3, INV-7, INV-10).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { SAMMLUNG_ANTRAEGE, einreichen, leseAntraege } from '../src/antrag/formular';
 import type { AntragDaten } from '../src/antrag/pruefe-eingaben';
 import { createAuskunftei, speichereWahl } from '../src/auskunftei/auskunftei';

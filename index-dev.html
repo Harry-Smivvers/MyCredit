@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MyCredit – Demo einer fiktiven Bank. Keine echte Kreditvergabe." />
+    <title>MyCredit – Demo einer fiktiven Bank</title>
+  </head>
+  <body>
+    <header class="kopf">
+      <div class="rahmen">
+        <svg class="bildmarke" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="20" r="20" stroke="none" />
+          <path d="M12 27V13.5l8 8.5 8-8.5V27" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="kopf-text">
+          <p class="marke">MyCredit</p>
+          <p class="untertitel">Demo einer fiktiven Bank</p>
+        </div>
+        <a class="kopf-link" href="./anleitung.html" target="_blank" rel="noopener">Anleitung</a>
+        <div id="rollen"></div>
+      </div>
+    </header>
+    <main id="app" class="rahmen"></main>
+    <footer class="fuss" hidden>
+      <div class="rahmen">
+        <h1>Fach-Admin</h1>
+        <p>Demo ohne echte Kreditvergabe. Alle Angaben bleiben in diesem Browser.</p>
+        <div id="demo-auskunftei"></div>
+        <div id="demo-regelwerk"></div>
+        <div id="demo"></div>
+      </div>
+    </footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

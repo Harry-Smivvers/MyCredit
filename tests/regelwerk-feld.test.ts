@@ -2,7 +2,7 @@
 // Matrix-Fälle E02-S4: Demo-Bedienfeld „Demo: Regelwerk“ (E02-REQ-29, -31, -32; A-54 bis A-56)
 // in der ganzen App.
 import { beforeEach, describe, expect, it } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { einreichen } from '../src/antrag/formular';
 import type { AntragDaten } from '../src/antrag/pruefe-eingaben';
 import { starteApp } from '../src/demo/app';

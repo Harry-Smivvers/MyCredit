@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Matrix-Fälle E02-S1: Demo-Bedienfeld der simulierten Auskunftei (E02-REQ-02, -05) in der ganzen App.
 import { beforeEach, describe, expect, it } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { einreichen } from '../src/antrag/formular';
 import type { AntragDaten } from '../src/antrag/pruefe-eingaben';
 import { SAMMLUNG_AUSKUNFTEI, createAuskunftei, leseWahl } from '../src/auskunftei/auskunftei';

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Matrix-Fälle E02-S3: Absenden führt direkt zur Entscheidung (E02-REQ-01, INV-1; A-44, A-45).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { zeitstempel } from '../src/antrag/antragsnummer';
 import { leseAntraege, zeigeAntragsformular, type FormularOptionen } from '../src/antrag/formular';
 import { speichereWahl } from '../src/auskunftei/auskunftei';

@@ -34,7 +34,7 @@ function element<T extends HTMLElement>(wurzel: ParentNode, auswahl: string): T 
   return el;
 }
 
-/** Baut Umschalter, Sichten, die Demo-Bedienfelder und Zurücksetzen in die Hülle aus index.html ein. */
+/** Baut Umschalter, Sichten, die Demo-Bedienfelder und Zurücksetzen in die Hülle aus index-dev.html ein. */
 export function starteApp(dokument: Document, speicher: Speicher, opt: FormularOptionen = {}): void {
   const app = element(dokument, '#app');
   const rollenPlatz = element(dokument, '#rollen');

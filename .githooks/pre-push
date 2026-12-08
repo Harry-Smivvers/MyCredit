@@ -1,0 +1,33 @@
+#!/bin/sh
+# Prüft vor jedem Push, weil auf GitHub nichts gebaut oder getestet wird.
+# Aktivieren (einmal je Klon): git config core.hooksPath .githooks
+# Notfall: git push --no-verify
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+abbruch() {
+  echo >&2
+  echo "Push abgebrochen: $1" >&2
+  exit 1
+}
+
+# Getestet wird der Arbeitsordner. Er muss deshalb genau dem Stand entsprechen, der gepusht wird.
+sauber() {
+  [ -z "$(git status --porcelain)" ] || { git status --short >&2; abbruch "$1"; }
+}
+
+pruefen=
+while read -r _ sha _ _; do
+  # Nur Nullen: Auf dem Server wird etwas gelöscht, da ist nichts zu prüfen.
+  case "$sha" in *[!0]*) ;; *) continue ;; esac
+  [ "$(git rev-parse "$sha^{commit}")" = "$(git rev-parse HEAD)" ] ||
+    abbruch "Gepusht werden soll ein anderer Stand als der ausgecheckte."
+  pruefen=ja
+done
+[ -n "$pruefen" ] || exit 0
+
+sauber "Es gibt Änderungen, die nicht committet sind."
+# Die Variablen von Git würden Tests stören, die selbst Git aufrufen.
+unset $(git rev-parse --local-env-vars)
+npm run release || abbruch "npm run release ist fehlgeschlagen."
+sauber "Der Build hat Dateien geändert. Bitte committen und erneut pushen."

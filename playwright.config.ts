@@ -1,4 +1,4 @@
-// Release-Test für OKR-1 (E01-REQ-18, E02-REQ-28): Playwright in Chromium gegen den gebauten Stand (vite preview).
+// Release-Test für OKR-1 (E01-REQ-18, E02-REQ-28): Playwright in Chromium gegen die veröffentlichte index.html (vite preview im Hauptverzeichnis).
 // Aufruf: npm run test:release. Nicht Teil von npm test (Vitest sucht nur tests/**/*.test.ts).
 import { defineConfig, devices } from '@playwright/test';
 

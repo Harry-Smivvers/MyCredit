@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Matrix-Fälle E03-S3: Antrag auf Überprüfung durch eine Person (E03-REQ-20 bis -25; INV-1, INV-4, INV-7).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import indexHtml from '../index.html?raw';
+import indexHtml from '../index-dev.html?raw';
 import { SAMMLUNG_ANTRAEGE, leseAntraege } from '../src/antrag/formular';
 import { speichereWahl } from '../src/auskunftei/auskunftei';
 import { starteApp } from '../src/demo/app';
